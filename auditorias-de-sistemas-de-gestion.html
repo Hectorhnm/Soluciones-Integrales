@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Auditorías | Soluciones Integrales</title>
+  <link rel="shortcut icon" href="img/logo.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <!-- AOS (Animaciones) -->
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css"/>
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+  <style>
+    /* ===== RESET ===== */
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      color: #333;
+      scroll-behavior: smooth;
+    }
+
+   /* Estilos base navbar */
+    .navbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background-color: #0f172a;
+        padding: 1rem 2rem;
+        font-family: sans-serif;
+        font-size: 0.8rem;
+        color: white;
+        position: fixed;
+        width: 100%;
+        z-index: 1000;
+        top: 0;
+        left: 0;
+    }
+
+    .navbar .logo {
+        height: 80px;
+        width: 165px;
+    }
+
+    .nav-logo{
+      padding-right: 50px;
+    }
+
+    .nav-menu {
+        display: flex;
+        gap: 1.5rem;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    .nav-menu li {
+        position: relative;
+    }
+
+    .nav-menu li a {
+        text-decoration: none;
+        color: white;
+        font-weight: bold;
+        padding: 0.5rem 1rem;
+        transition: background 0.3s ease;
+        display: block;
+    }
+
+    .nav-menu li a:hover {
+        background: rgba(255,255,255,0.1);
+        border-radius: 5px;
+    }
+
+    .dropdown-content {
+        display: none;
+        position: absolute;
+        top: 2.8rem;
+        left: 0;
+        background-color: rgba(0, 0, 0, 0.7);
+        backdrop-filter: blur(6px);
+        padding: 1rem;
+        border-radius: 0.5rem;
+        min-width: 200px;
+        z-index: 1001;
+    }
+
+    .has-dropdown {
+  position: relative;
+  padding-bottom: 20px; /* Amplía el área de hover hacia abajo */
+  margin-bottom: -20px; /* Mantiene el diseño visual intacto */
+}
+
+    .dropdown-content a {
+        display: block;
+        color: white;
+        padding: 0.2rem 0;
+        text-decoration: none;
+    }
+
+    .dropdown-content a:hover {
+        background-color: rgba(255,255,255,0.1);
+        border-radius: 4px;
+    }
+
+    .nav-menu li:hover .dropdown-content {
+        display: block;
+    }
+
+    /* Botón hamburguesa */
+    .hamburger {
+        display: none;
+        flex-direction: column;
+        cursor: pointer;
+        gap: 5px;
+    }
+
+    .hamburger div {
+        width: 25px;
+        height: 3px;
+        background: white;
+    }
+
+@media (max-width: 1024px) {
+       .nav-menu li a {
+        text-decoration: none;
+        color: white;
+        font-weight: bold;
+        font-size: 14px;
+        padding: 0.5rem 0.5rem;
+        transition: background 0.3s ease;
+        display: block;
+    }
+
+  }
+
+
+
+/* ================= RESPONSIVE (MÓVIL) ================= */
+    @media (max-width: 768px) {
+        .hamburger {
+            display: flex;
+        }
+
+        .nav-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background-color: #0f172a;
+            flex-direction: column;
+            display: none; /* Se activa con la clase .show */
+            max-height: 80vh;
+            overflow-y: auto;
+            padding-bottom: 20px;
+        }
+
+        .nav-menu.show {
+            display: flex !important;
+        }
+
+        /* Ocultar dropdowns por defecto en móvil */
+        .dropdown-content {
+            display: none !important; 
+            position: static !important;
+            background-color: rgba(255, 255, 255, 0.05) !important;
+            width: 100% !important;
+            padding-left: 2rem !important;
+            box-shadow: none !important;
+        }
+
+        /* Mostrar solo cuando el padre tenga la clase .active */
+        .has-dropdown.active > .dropdown-content {
+            display: block !important;
+        }
+
+        /* Desactivar el hover de escritorio en móvil para evitar conflictos */
+        .nav-menu li:hover .dropdown-content {
+            display: none;
+        }
+
+        /* --- Estilo de flecha indicadora --- */
+        .nav-menu .has-dropdown > a::after {
+            content: ' ▼';
+            font-size: 0.6rem;
+            transition: transform 0.3s;
+            display: inline-block;
+            margin-left: 8px;
+            color: #ef7455; /* Color naranja para resaltar */
+        }
+
+        /* Quitar flecha si el elemento no tiene submenú real */
+        .nav-menu .has-dropdown:not(:has(.dropdown-content)) > a::after {
+            content: '';
+        }
+
+        /* Rotar flecha al abrir */
+        .nav-menu .has-dropdown.active > a::after {
+            transform: rotate(180deg);
+        }
+
+        .nav-menu li a {
+            padding: 1.2rem 2rem;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+    }
+
+    /* Ajuste de Logo */
+    .navbar .logo {
+        height: 60px;
+        width: 125px;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      background: linear-gradient(rgba(15,23,42,0.7), rgba(15,23,42,0.7)),
+                  url('img/auditorias-bg.jpg') center/cover no-repeat;
+      color: #fff;
+      text-align: center;
+      padding: 140px 20px 100px;
+      margin-top: 90px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      margin-bottom: 15px;
+      font-family: 'Playfair Display', serif;
+      animation: fadeInDown 1s ease-in-out;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      max-width: 700px;
+      margin: 0 auto;
+      line-height: 1.6;
+      animation: fadeInUp 1.2s ease-in-out;
+    }
+
+    @keyframes fadeInDown {
+      from {opacity:0; transform:translateY(-20px);}
+      to {opacity:1; transform:translateY(0);}
+    }
+
+    @keyframes fadeInUp {
+      from {opacity:0; transform:translateY(20px);}
+      to {opacity:1; transform:translateY(0);}
+    }
+
+    /* ===== SECCIONES DE AUDITORÍAS ===== */
+    .audit-section {
+      padding: 80px 5%;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .audit-section:nth-child(even) {
+      background: #f9f9f9;
+    }
+
+    .audit-text {
+      flex: 1 1 450px;
+    }
+
+    .audit-text h2 {
+      font-size: 2.2rem;
+      font-family: 'Playfair Display', serif;
+      color: #0f172a;
+      margin-bottom: 20px;
+    }
+
+    .audit-text p {
+      font-size: 1rem;
+      color: #555;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    .audit-text ul {
+      padding-left: 20px;
+      list-style: disc;
+      color: #333;
+      margin-bottom: 20px;
+    }
+
+    .audit-image {
+      flex: 1 1 400px;
+      text-align: center;
+    }
+
+    .audit-image img {
+      max-width: 100%;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+      transition: transform 0.4s ease;
+    }
+
+    .audit-image img:hover {
+      transform: scale(1.03);
+    }
+
+    /* ===== CTA ===== */
+    .cta-section {
+      background: linear-gradient(135deg, #ef7455, #ffae6f);
+      color: white;
+      text-align: center;
+      padding: 80px 20px;
+    }
+
+    .cta-section h2 {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+      font-family: 'Playfair Display', serif;
+    }
+
+    .cta-section p {
+      font-size: 1.1rem;
+      margin-bottom: 30px;
+    }
+
+    .cta-btn {
+      background: white;
+      color: #ef7455;
+      font-weight: bold;
+      border: none;
+      padding: 14px 30px;
+      font-size: 1.1rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.3s ease, color 0.3s ease;
+      text-decoration: none;
+    }
+
+    .cta-btn:hover {
+      background: #f3f3f3;
+      color: #d95d42;
+    }
+
+    /* Footer Styles */
+    .footer {
+      background-color: #0f172a;
+      color: #fff;
+      padding: 60px 20px 20px;
+      font-family: 'Segoe UI', sans-serif;
+    }
+  
+    .footer-contenedor {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 40px;
+    }
+  
+    .footer-col h4 {
+      font-size: 1.2rem;
+      margin-bottom: 15px;
+      color: #e67e22;
+    }
+  
+    .footer-col ul {
+      list-style: none;
+      padding: 0;
+    }
+  
+    .footer-col ul li {
+      margin-bottom: 10px;
+    }
+  
+    .footer-col ul li a {
+      color: #ccc;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+  
+    .footer-col ul li a:hover {
+      color: #fff;
+    }
+  
+    .footer-col.logo h3 {
+      font-size: 1.6rem;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+  
+    .footer-col.logo p {
+      color: #bbb;
+    }
+  
+    .redes-sociales a {
+      display: inline-block;
+      margin-right: 15px;
+      font-size: 20px;
+      color: #fff;
+      transition: color 0.3s ease;
+    }
+  
+    .redes-sociales a:hover {
+      color: #e67e22;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      margin-top: 40px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 15px;
+      font-size: 0.9rem;
+      color: #aaa;
+    }
+
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 2.2rem; }
+      .audit-section { flex-direction: column; }
+      .cta-section h2 { font-size: 2rem; }
+    }
+
+    /* ===== LINK DIRECTO AJUSTADO POR ALTURA DE NAVBAR ===== */
+    .audit-section {
+  scroll-margin-top: 120px;
+}
+
+/* ===== FAQ SECTION ===== */
+.faq-section {
+  padding: 80px 5%;
+  background: #f9f9f9;
+}
+
+.faq-container {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.faq-section h2 {
+  text-align: center;
+  font-size: 2.4rem;
+  font-family: 'Playfair Display', serif;
+  color: #0f172a;
+  margin-bottom: 10px;
+}
+
+.faq-subtitle {
+  text-align: center;
+  color: #555;
+  margin-bottom: 40px;
+  font-size: 1.05rem;
+}
+
+.faq-item {
+  background: #fff;
+  border-radius: 10px;
+  margin-bottom: 15px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+  overflow: hidden;
+}
+
+.faq-question {
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 18px 22px;
+  font-size: 1rem;
+  font-weight: bold;
+  color: #0f172a;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+}
+
+.faq-question .icon {
+  font-size: 1.4rem;
+  transition: transform 0.3s ease;
+}
+
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease, padding 0.3s ease;
+  padding: 0 22px;
+}
+
+.faq-answer p {
+  color: #555;
+  line-height: 1.6;
+  padding-bottom: 18px;
+}
+
+.faq-item.active .faq-answer {
+  max-height: 300px;
+  padding-top: 10px;
+}
+
+.faq-item.active .faq-question .icon {
+  transform: rotate(45deg);
+}
+
+  </style>
+</head>
+<body>
+
+  <!-- Navbar adaptable mejorada -->
+  <div class="navbar">
+   <div class="nav-logo">
+    <a href="index.html">
+     <img alt="Logo" class="logo" src="img/logoSoluciones.png"/>
+    </a>
+   </div>
+   <!-- Botón hamburguesa -->
+   <div class="hamburger" id="hamburger">
+    <div>
+    </div>
+    <div>
+    </div>
+    <div>
+    </div>
+   </div>
+   <!-- Menú principal -->
+   <ul class="nav-menu" id="navMenu">
+    <li class="has-dropdown">
+     <a href="index.html">
+      Inicio
+     </a>
+    </li>
+    <li class="has-dropdown">
+     <a href="consultoria-sistemas-de-gestion.html" onclick="toggleDropdown(event)">
+      Consultoría Integral
+     </a>
+     <div class="dropdown-content">
+      <a href="consultoria-sistemas-de-gestion.html#aud-9001">
+       Certificación ISO 9001
+      </a>
+      <a href="consultoria-sistemas-de-gestion.html#aud-14001">
+       Certificación ISO 14001
+      </a>
+      <a href="consultoria-sistemas-de-gestion.html#aud-45001">
+       Certificación ISO 45001
+      </a>
+      <a href="consultoria-sistemas-de-gestion.html#aud-iatf">
+       Certificación IATF 16949
+      </a>
+      <a href="consultoria-sistemas-de-gestion.html#aud-nom035">
+       Consultoría NOM 035
+      </a>
+     </div>
+    </li>
+    <li class="has-dropdown">
+     <a href="diseno-web.html" >
+      Desarrollo Web
+     </a>
+    </li>
+    <li class="has-dropdown">
+     <a href="capacitacion-empresarial.html" >
+      Formación y Desarrollo
+     </a>
+     <div class="dropdown-content">
+      <a href="capacitacion-empresarial.html#aud-9001">
+       Interpretación e Implementación ISO 9001
+      </a>
+      <a href="capacitacion-empresarial.html#aud-14001">
+       Interpretación e Implementación ISO 14001
+      </a>
+      <a href="capacitacion-empresarial.html#aud-45001">
+       Interpretación e Implementación ISO 45001
+      </a>
+      <a href="capacitacion-empresarial.html#aud-iatf">
+       Interpretación e Implementación IATF 16949
+      </a>
+      <a href="capacitacion-empresarial.html#aud-nom035">
+       Implementación NOM 035
+      </a>
+      <a href="capacitacion-empresarial.html#aud-excel">
+       Capacitación en Excel para Empresas
+      </a>
+     </div>
+    </li>
+    <li class="has-dropdown">
+     <a href="auditorias-de-sistemas-de-gestion.html" >
+      Auditorías
+     </a>
+     <div class="dropdown-content">
+      <a href="auditorias-de-sistemas-de-gestion.html#aud-9001">
+       Auditoría Interna ISO 9001
+      </a>
+      <a href="auditorias-de-sistemas-de-gestion.html#aud-14001">
+       Auditoría Interna ISO 14001
+      </a>
+      <a href="auditorias-de-sistemas-de-gestion.html#aud-45001">
+       Auditoría Interna ISO 45001
+      </a>
+      <a href="auditorias-de-sistemas-de-gestion.html#aud-iatf">
+       Auditoría Interna IATF 16949
+      </a>
+      <a href="auditorias-de-sistemas-de-gestion.html#aud-nom035">
+       Evaluación de Cumplimiento NOM 035
+      </a>
+     </div>
+    </li>
+    <li class="has-dropdown">
+     <a href="sobre-nosotros.html" >
+      Nosotros
+     </a>
+    </li>
+    <li class="has-dropdown">
+     <a href="contacto-consultoria-iso.html" >
+      Contacto
+     </a>
+    </li>
+   </ul>
+  </div>
+  <!-- Overlay -->
+  <div class="overlay" id="overlay"></div>
+
+  <!-- HERO -->
+<section class="hero">
+  <h1>Auditorías en Sistemas de Gestión</h1>
+  <p>Ejecutamos auditorías internas y de diagnóstico en ISO, IATF 16949 y NOM-035 para evaluar el cumplimiento, detectar brechas y generar oportunidades reales de mejora.</p>
+</section>
+
+
+  <!-- Secciones de Auditorías -->
+  <section class="audit-section" id="aud-9001" data-aos="fade-up">
+    <div class="audit-text">
+      <h2>Auditoría Interna ISO 9001</h2>
+      <p>Analizamos los procesos de tu Sistema de Gestión de Calidad para asegurar su eficacia y el cumplimiento con la norma ISO 9001.</p>
+      <ul>
+        <li>Revisión de procesos y procedimientos.</li>
+        <li>Identificación de no conformidades.</li>
+        <li>Recomendaciones para mejora continua.</li>
+      </ul>
+    </div>
+    <div class="audit-image">
+      <img src="img/auditorias-sistemas-de-gestion.jpg" alt="Auditoría ISO 9001">
+    </div>
+  </section>
+
+  <section class="audit-section" id="aud-14001" data-aos="fade-up">
+    <div class="audit-image">
+      <img src="img/auditoria-iso-14001.jpg" alt="Auditoría ISO 14001">
+    </div>
+    <div class="audit-text">
+      <h2>Auditoría Interna ISO 14001</h2>
+      <p>Evalúa tu Sistema de Gestión Ambiental para reducir riesgos y mejorar el impacto positivo al entorno.</p>
+      <ul>
+        <li>Cumplimiento de requisitos legales y normativos.</li>
+        <li>Prácticas para la reducción de residuos.</li>
+        <li>Medición de impacto ambiental.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="audit-section" id="aud-45001" data-aos="fade-up">
+    <div class="audit-text">
+      <h2>Auditoría Interna ISO 45001</h2>
+      <p>Verifica el Sistema de Gestión de Seguridad y Salud en el Trabajo para proteger a tus colaboradores.</p>
+      <ul>
+        <li>Identificación de riesgos laborales.</li>
+        <li>Verificación de cumplimiento con normativas de SST.</li>
+        <li>Propuestas para ambientes laborales seguros.</li>
+      </ul>
+    </div>
+    <div class="audit-image">
+      <img src="img/auditoria-iso-45001.jpg" alt="Auditoría ISO 45001">
+    </div>
+  </section>
+
+  <section class="audit-section" id="aud-iatf" data-aos="fade-up">
+    <div class="audit-image">
+      <img src="img/auditoria-iatf-16949.jpg" alt="Auditoría IATF 16949">
+    </div>
+    <div class="audit-text">
+      <h2>Auditoría Interna IATF 16949</h2>
+      <p>Especializada en la industria automotriz para mantener altos estándares de calidad en la cadena de suministro.</p>
+      <ul>
+        <li>Verificación de procesos automotrices.</li>
+        <li>Evaluación de proveedores críticos.</li>
+        <li>Mejora de la trazabilidad y control de calidad.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="audit-section" id="aud-nom035" data-aos="fade-up">
+    <div class="audit-text">
+      <h2>Evaluación de Cumplimiento NOM 035</h2>
+      <p>Analiza los factores de riesgo psicosocial y asegura un ambiente laboral saludable y productivo.</p>
+      <ul>
+        <li>Diagnóstico de condiciones de trabajo.</li>
+        <li>Medición de factores de riesgo psicosocial.</li>
+        <li>Propuestas para programas de prevención y mejora.</li>
+      </ul>
+    </div>
+    <div class="audit-image">
+      <img src="img/evaluacion-nom-035.jpg" alt="Evaluación NOM 035">
+    </div>
+  </section>
+
+    <!-- Secciones de FAQ -->
+
+  <section class="faq-section" data-aos="fade-up">
+  <h2 class="faq-title">
+    Preguntas Frecuentes sobre Auditorías de Sistemas de Gestión
+  </h2>
+
+  <div class="faq-item">
+    <button class="faq-question">
+      ¿Qué tipo de auditorías realizan?
+      <span class="icon">+</span>
+    </button>
+    <div class="faq-answer">
+      <p>
+        Realizamos auditorías internas, auditorías de diagnóstico y auditorías de evaluación
+        de cumplimiento en sistemas de gestión basados en las normas ISO 9001, ISO 14001,
+        ISO 45001, IATF 16949 y NOM-035, adaptadas al contexto y tamaño de cada organización.
+      </p>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-question">
+      ¿Las auditorías internas sustituyen a una auditoría de certificación?
+      <span class="icon">+</span>
+    </button>
+    <div class="faq-answer">
+      <p>
+        No. Las auditorías internas no sustituyen a la auditoría de certificación realizada
+        por un organismo certificador. Sin embargo, son una herramienta clave para evaluar
+        el nivel de cumplimiento, detectar brechas y preparar a la organización para una
+        auditoría externa con mayor control y confianza.
+      </p>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-question">
+      ¿Quién realiza las auditorías?
+      <span class="icon">+</span>
+    </button>
+    <div class="faq-answer">
+      <p>
+        Las auditorías son realizadas por auditores calificados con experiencia en sistemas
+        de gestión y conocimiento práctico de los requisitos normativos, asegurando
+        evaluaciones objetivas, imparciales y orientadas a la mejora continua.
+      </p>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-question">
+      ¿Qué se evalúa durante una auditoría de sistemas de gestión?
+      <span class="icon">+</span>
+    </button>
+    <div class="faq-answer">
+      <p>
+        Durante la auditoría se evalúa el cumplimiento de los requisitos normativos,
+        la correcta implementación de los procesos, el control documental, la gestión
+        de riesgos, el seguimiento de indicadores y la eficacia del sistema de gestión.
+      </p>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-question">
+      ¿Qué entregables se reciben al finalizar la auditoría?
+      <span class="icon">+</span>
+    </button>
+    <div class="faq-answer">
+      <p>
+        Al finalizar la auditoría entregamos un informe detallado que incluye hallazgos,
+        no conformidades (cuando aplican), observaciones, oportunidades de mejora y
+        conclusiones claras para la toma de decisiones y el fortalecimiento del sistema
+        de gestión.
+      </p>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-question">
+      ¿La auditoría incluye seguimiento a acciones correctivas?
+      <span class="icon">+</span>
+    </button>
+    <div class="faq-answer">
+      <p>
+        El servicio de auditoría puede incluir el seguimiento y verificación de acciones
+        correctivas, validando su correcta implementación y eficacia conforme a los
+        requisitos de la norma auditada.
+      </p>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-question">
+      ¿Las auditorías se realizan de forma presencial o remota?
+      <span class="icon">+</span>
+    </button>
+    <div class="faq-answer">
+      <p>
+        Dependiendo del alcance y tipo de auditoría, estas pueden realizarse de forma
+        presencial, remota o en modalidad mixta, manteniendo la objetividad, trazabilidad
+        y calidad del proceso de auditoría.
+      </p>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-question">
+      ¿Cada cuánto tiempo se recomienda realizar una auditoría interna?
+      <span class="icon">+</span>
+    </button>
+    <div class="faq-answer">
+      <p>
+        Se recomienda realizar auditorías internas al menos una vez al año o conforme
+        al programa de auditorías definido por la organización, considerando cambios
+        en procesos, riesgos, resultados y requisitos del cliente.
+      </p>
+    </div>
+  </div>
+
+</section>
+
+
+
+ <!-- CTA -->
+<section class="cta-section" data-aos="zoom-in">
+  <h2>¿Necesitas evaluar y fortalecer tu sistema de gestión?</h2>
+  <p>Realizamos auditorías internas y de diagnóstico en ISO, IATF 16949 y NOM-035 para identificar brechas, riesgos y oportunidades de mejora.</p>
+  <a href="contacto-consultoria-iso.html" class="cta-btn">Solicitar auditoría</a>
+</section>
+
+
+<!-- Footer -->
+   <footer class="footer">
+    <div class="footer-contenedor">
+     <div class="footer-col logo">
+      <h3 style="color: #e67e22;">
+       Soluciones Integrales
+      </h3>
+      <p>
+       Impulsando la mejora continua y la innovación para brindarte los resultados que requieres.
+      </p>
+     </div>
+     <div class="footer-col">
+      <h4>
+       Servicios
+      </h4>
+      <ul>
+       <li>
+        <a href="#">
+         Consultoría Integral
+        </a>
+       </li>
+       <li>
+        <a href="#">
+         Capacitaciones
+        </a>
+       </li>
+       <li>
+        <a href="#">
+         Desarrollo Web
+        </a>
+       </li>
+       <li>
+        <a href="#">
+         Auditorías Internas
+        </a>
+       </li>
+      </ul>
+     </div>
+     <div class="footer-col">
+      <h4>
+       Contacto
+      </h4>
+      <ul>
+       <li>
+        <a href="mailto:contacto@tuempresa.com">
+         contacto@tuempresa.com
+        </a>
+       </li>
+       <li>
+        Ciudad de México
+       </li>
+       <li>
+        Estado de México
+       </li>
+      </ul>
+     </div>
+     <div class="footer-col redes">
+      <h4>
+       Encuéntranos aquí
+      </h4>
+      <div class="redes-sociales">
+       <a href="#" class="facebook"><i class="fab fa-facebook-f"></i></a>
+       <a class="linkedin" href="#">
+        <i class="fab fa-linkedin-in">
+        </i>
+       </a>
+       <!-- <a href="#" class="instagram"><i class="fab fa-instagram"></i></a>-->
+       <!-- <a class="whatsapp" href="#" id="whatsappBtn">
+        <i class="fab fa-whatsapp">
+        </i>-->
+       </a>
+      </div>
+     </div>
+    </div>
+    <div class="footer-bottom">
+     <p>
+      © 2025 Soluciones Integrales. Todos los derechos reservados.
+     </p>
+    </div>
+   </footer>
+
+  <!-- JS -->
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    AOS.init({ duration: 1000, once: true });
+
+
+  </script>
+  <!-- ===== SCRIPT MENU ===== -->
+  <script>
+const hamburger = document.getElementById('hamburger');
+const navMenu = document.getElementById('navMenu');
+const menuLinks = document.querySelectorAll('.nav-menu > li > a'); // Solo los enlaces principales
+
+// 1. Abrir/Cerrar menú hamburguesa
+hamburger.addEventListener('click', (e) => {
+    e.stopPropagation();
+    navMenu.classList.toggle('show');
+});
+
+// 2. Manejar clics en los títulos principales
+menuLinks.forEach(link => {
+    link.addEventListener('click', function(e) {
+        const parentLi = this.parentElement;
+        const dropdown = parentLi.querySelector('.dropdown-content');
+
+        if (window.innerWidth <= 768) {
+            // Si tiene submenú, controlamos la apertura/cierre
+            if (dropdown) {
+                e.preventDefault(); // Evitamos navegación en móviles para estos títulos
+                
+                const isOpen = parentLi.classList.contains('active');
+
+                // Cerramos cualquier otro menú que esté abierto
+                document.querySelectorAll('.has-dropdown.active').forEach(item => {
+                    if (item !== parentLi) item.classList.remove('active');
+                });
+
+                // Si estaba abierto, se cierra. Si estaba cerrado, se abre.
+                if (isOpen) {
+                    parentLi.classList.remove('active');
+                } else {
+                    parentLi.classList.add('active');
+                }
+            }
+            // Si NO tiene submenú (Inicio, Contacto, etc.), NO hacemos preventDefault
+            // y el enlace funcionará normalmente.
+        }
+    });
+});
+
+// 3. Cerrar todo al hacer clic fuera del menú
+document.addEventListener('click', (e) => {
+    if (!navMenu.contains(e.target) && !hamburger.contains(e.target)) {
+        navMenu.classList.remove('show');
+        document.querySelectorAll('.has-dropdown.active').forEach(li => li.classList.remove('active'));
+    }
+});
+  </script>
+
+<!-- SCRIPT FAQ -->
+<script>
+  const faqItems = document.querySelectorAll('.faq-item');
+
+  faqItems.forEach(item => {
+    const question = item.querySelector('.faq-question');
+
+    question.addEventListener('click', () => {
+      item.classList.toggle('active');
+    });
+  });
+</script>
+  
+<!-- Botón flotante WhatsApp -->
+<a
+  href="#"
+  class="whatsapp-float"
+  id="whatsappBtn"
+  aria-label="Contactar por WhatsApp"
+>
+  <img src="img/whatsapp.svg" alt="WhatsApp">
+</a>
+
+
+<style>
+.whatsapp-float {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 56px;
+  height: 56px;
+  background-color: #25d366;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+  z-index: 999;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.whatsapp-float:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+}
+
+.whatsapp-float img {
+  width: 28px;
+  height: 28px;
+  fill: #fff;
+}
+
+/* Ajuste móvil */
+@media (max-width: 768px) {
+  .whatsapp-float {
+    bottom: 18px;
+    right: 18px;
+  }
+}
+</style>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const phone = "5215512497335"; // ← tu número con lada país
+    const message =
+      "Hola, quiero información sobre sus servicios de consultoría y certificación.";
+
+    const whatsappURL =
+      "https://wa.me/" +
+      phone +
+      "?text=" +
+      encodeURIComponent(message);
+
+    document
+      .getElementById("whatsappBtn")
+      .setAttribute("href", whatsappURL);
+  });
+</script>
+
+</body>
+</html>

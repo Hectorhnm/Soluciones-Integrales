@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- SEO BÁSICO -->
+  <title>Contacto | Consultoría ISO, IATF 16949 y NOM 035 en CDMX, Monterrey y Querétaro</title>
+
+  <meta name="description" content="Contáctanos para servicios de consultoría, capacitación y auditoría en ISO 9001, ISO 14001, ISO 45001, IATF 16949 y NOM 035. Atendemos CDMX, Estado de México, Monterrey y Querétaro.">
+
+  <meta name="keywords" content="consultoría ISO, capacitación ISO, auditorías ISO, IATF 16949, NOM 035, ISO 9001, ISO 14001, ISO 45001, consultoría CDMX, consultoría Monterrey, consultoría Querétaro">
+
+  <meta name="author" content="Soluciones Integrales">
+
+  <!-- OPEN GRAPH (WhatsApp / Redes) -->
+  <meta property="og:title" content="Contacto | Soluciones Integrales">
+  <meta property="og:description" content="Especialistas en normas ISO, IATF 16949 y NOM 035. Atención en CDMX, Estado de México, Monterrey y Querétaro.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="img/logoSoluciones.png">
+  <meta property="og:locale" content="es_MX">
+
+  <!-- FAVICON -->
+  <link rel="shortcut icon" href="img/logo.png">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- Leaflet -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <!-- DATOS ESTRUCTURADOS SEO LOCAL -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "Soluciones Integrales",
+    "description": "Consultoría, capacitación y auditoría en normas ISO, IATF 16949 y NOM 035.",
+    "image": "img/logoSoluciones.png",
+    "telephone": "+52 55 1234 5678",
+    "email": "contacto@solucionesintegrales.com",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Ciudad de México",
+      "addressCountry": "MX"
+    },
+    "areaServed": [
+      "Ciudad de México",
+      "Estado de México",
+      "Monterrey",
+      "Querétaro"
+    ],
+    "url": "https://www.solucionesintegrales.com"
+  }
+  </script>
+
+  <style>
+    * {margin: 0; padding: 0; box-sizing: border-box;}
+
+    /* ==== RESET ==== */
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      font-family: Arial, sans-serif;
+      box-sizing: border-box;
+    }
+
+   /* Estilos base navbar */
+    .navbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background-color: #0f172a;
+        padding: 1rem 2rem;
+        font-family: sans-serif;
+        font-size: 0.8rem;
+        color: white;
+        position: fixed;
+        width: 100%;
+        z-index: 1000;
+        top: 0;
+        left: 0;
+    }
+
+    .navbar .logo {
+        height: 80px;
+        width: 165px;
+    }
+
+    .nav-logo{
+      padding-right: 50px;
+    }
+
+    .nav-menu {
+        display: flex;
+        gap: 1.5rem;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    .nav-menu li {
+        position: relative;
+    }
+
+    .nav-menu li a {
+        text-decoration: none;
+        color: white;
+        font-weight: bold;
+        padding: 0.5rem 1rem;
+        transition: background 0.3s ease;
+        display: block;
+    }
+
+    .nav-menu li a:hover {
+        background: rgba(255,255,255,0.1);
+        border-radius: 5px;
+    }
+
+    .dropdown-content {
+        display: none;
+        position: absolute;
+        top: 2.8rem;
+        left: 0;
+        background-color: rgba(0, 0, 0, 0.7);
+        backdrop-filter: blur(6px);
+        padding: 1rem;
+        border-radius: 0.5rem;
+        min-width: 200px;
+        z-index: 1001;
+    }
+
+    .has-dropdown {
+  position: relative;
+  padding-bottom: 20px; /* Amplía el área de hover hacia abajo */
+  margin-bottom: -20px; /* Mantiene el diseño visual intacto */
+}
+
+    .dropdown-content a {
+        display: block;
+        color: white;
+        padding: 0.2rem 0;
+        text-decoration: none;
+    }
+
+    .dropdown-content a:hover {
+        background-color: rgba(255,255,255,0.1);
+        border-radius: 4px;
+    }
+
+    .nav-menu li:hover .dropdown-content {
+        display: block;
+    }
+
+    /* Botón hamburguesa */
+    .hamburger {
+        display: none;
+        flex-direction: column;
+        cursor: pointer;
+        gap: 5px;
+    }
+
+    .hamburger div {
+        width: 25px;
+        height: 3px;
+        background: white;
+    }
+
+@media (max-width: 1024px) {
+       .nav-menu li a {
+        text-decoration: none;
+        color: white;
+        font-weight: bold;
+        font-size: 14px;
+        padding: 0.5rem 0.5rem;
+        transition: background 0.3s ease;
+        display: block;
+    }
+
+  }
+
+
+
+/* ================= RESPONSIVE (MÓVIL) ================= */
+    @media (max-width: 768px) {
+        .hamburger {
+            display: flex;
+        }
+
+        .nav-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background-color: #0f172a;
+            flex-direction: column;
+            display: none; /* Se activa con la clase .show */
+            max-height: 80vh;
+            overflow-y: auto;
+            padding-bottom: 20px;
+        }
+
+        .nav-menu.show {
+            display: flex !important;
+        }
+
+        /* Ocultar dropdowns por defecto en móvil */
+        .dropdown-content {
+            display: none !important; 
+            position: static !important;
+            background-color: rgba(255, 255, 255, 0.05) !important;
+            width: 100% !important;
+            padding-left: 2rem !important;
+            box-shadow: none !important;
+        }
+
+        /* Mostrar solo cuando el padre tenga la clase .active */
+        .has-dropdown.active > .dropdown-content {
+            display: block !important;
+        }
+
+        /* Desactivar el hover de escritorio en móvil para evitar conflictos */
+        .nav-menu li:hover .dropdown-content {
+            display: none;
+        }
+
+        /* --- Estilo de flecha indicadora --- */
+        .nav-menu .has-dropdown > a::after {
+            content: ' ▼';
+            font-size: 0.6rem;
+            transition: transform 0.3s;
+            display: inline-block;
+            margin-left: 8px;
+            color: #ef7455; /* Color naranja para resaltar */
+        }
+
+        /* Quitar flecha si el elemento no tiene submenú real */
+        .nav-menu .has-dropdown:not(:has(.dropdown-content)) > a::after {
+            content: '';
+        }
+
+        /* Rotar flecha al abrir */
+        .nav-menu .has-dropdown.active > a::after {
+            transform: rotate(180deg);
+        }
+
+        .nav-menu li a {
+            padding: 1.2rem 2rem;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+    }
+
+    /* Ajuste de Logo */
+    .navbar .logo {
+        height: 60px;
+        width: 125px;
+    }
+
+
+    /* ==== HERO ==== */
+    .contact-hero {
+      background: linear-gradient(rgba(15,23,42,0.7), rgba(15,23,42,0.7)),
+                  url('img/contact-bg.jpg') center/cover no-repeat;
+      color: #fff;
+      text-align: center;
+      padding: 120px 20px 80px;
+      margin-top: 90px;
+    }
+
+    .contact-hero h1 {
+      font-size: 3rem;
+      margin-bottom: 20px;
+    }
+
+    .contact-hero p {
+      font-size: 1.2rem;
+      max-width: 700px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    /* ==== SECCIÓN CONTACTO ==== */
+    .contact-section {
+      display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+  padding: 60px 5%;
+  background: #f9f9f9;
+    }
+
+    .contact-form, .contact-info {
+      flex: 1 1 100%;
+      width: 100%;
+  max-width: 100%;
+      background: #fff;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .contact-form h2,
+    .contact-info h2 {
+      margin-bottom: 20px;
+      color: #0f172a;
+    }
+
+    .contact-form form input,
+    .contact-form form textarea {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 20px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 1rem;
+      resize: none;
+      box-sizing: border-box;
+    }
+
+    .contact-form form input:focus,
+    .contact-form form textarea:focus {
+      border-color: #ef7455;
+      outline: none;
+    }
+
+    @media (max-width: 375px) {
+  .contact-section {
+    padding: 40px 16px;
+  }
+}
+#contact-map {
+  max-width: 100%;
+  overflow: hidden;
+}
+
+@media (min-width: 769px) {
+  .contact-form,
+  .contact-info {
+    flex: 1 1 calc(50% - 20px);
+    max-width: calc(50% - 20px);
+  }
+}
+
+    /* BOTÓN WHATSAPP */
+    .whatsapp-btn {
+      width: 100%;
+      background: #028532;
+      color: white;
+      font-weight: bold;
+      border: none;
+      padding: 12px;
+      font-size: 1rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .whatsapp-btn:hover {
+      background: #1EBE5D;
+    }
+
+    .contact-info p {
+      margin-bottom: 15px;
+      font-size: 1rem;
+      color: #333;
+    }
+
+    .contact-info p strong {
+      color: #0f172a;
+    }
+
+    /* MAPA */
+    #contact-map {
+      width: 100%;
+      height: 400px;
+      border-radius: 8px;
+      margin-top: 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    @media (max-width: 768px) {
+      .contact-section {
+        flex-direction: column;
+      }
+
+      .contact-hero h1 {
+        font-size: 2.2rem;
+      }
+    }
+
+    
+  </style>
+</head>
+<body>
+
+ <!-- Navbar adaptable mejorada -->
+  <div class="navbar">
+   <div class="nav-logo">
+    <a href="index.html">
+     <img alt="Logo" class="logo" src="img/logoSoluciones.png"/>
+    </a>
+   </div>
+   <!-- Botón hamburguesa -->
+   <div class="hamburger" id="hamburger">
+    <div>
+    </div>
+    <div>
+    </div>
+    <div>
+    </div>
+   </div>
+   <!-- Menú principal -->
+   <ul class="nav-menu" id="navMenu">
+    <li class="has-dropdown">
+     <a href="index.html">
+      Inicio
+     </a>
+    </li>
+    <li class="has-dropdown">
+     <a href="consultoria-sistemas-de-gestion.html" onclick="toggleDropdown(event)">
+      Consultoría Integral
+     </a>
+     <div class="dropdown-content">
+      <a href="consultoria-sistemas-de-gestion.html#aud-9001">
+       Certificación ISO 9001
+      </a>
+      <a href="consultoria-sistemas-de-gestion.html#aud-14001">
+       Certificación ISO 14001
+      </a>
+      <a href="consultoria-sistemas-de-gestion.html#aud-45001">
+       Certificación ISO 45001
+      </a>
+      <a href="consultoria-sistemas-de-gestion.html#aud-iatf">
+       Certificación IATF 16949
+      </a>
+      <a href="consultoria-sistemas-de-gestion.html#aud-nom035">
+       Consultoría NOM 035
+      </a>
+     </div>
+    </li>
+    <li class="has-dropdown">
+     <a href="diseno-web.html" >
+      Desarrollo Web
+     </a>
+    </li>
+    <li class="has-dropdown">
+     <a href="capacitacion-empresarial.html" >
+      Formación y Desarrollo
+     </a>
+     <div class="dropdown-content">
+      <a href="capacitacion-empresarial.html#aud-9001">
+       Interpretación e Implementación ISO 9001
+      </a>
+      <a href="capacitacion-empresarial.html#aud-14001">
+       Interpretación e Implementación ISO 14001
+      </a>
+      <a href="capacitacion-empresarial.html#aud-45001">
+       Interpretación e Implementación ISO 45001
+      </a>
+      <a href="capacitacion-empresarial.html#aud-iatf">
+       Interpretación e Implementación IATF 16949
+      </a>
+      <a href="capacitacion-empresarial.html#aud-nom035">
+       Implementación NOM 035
+      </a>
+      <a href="capacitacion-empresarial.html#aud-excel">
+       Capacitación en Excel para Empresas
+      </a>
+     </div>
+    </li>
+    <li class="has-dropdown">
+     <a href="auditorias-de-sistemas-de-gestion.html" >
+      Auditorías
+     </a>
+     <div class="dropdown-content">
+      <a href="auditorias-de-sistemas-de-gestion.html#aud-9001">
+       Auditoría Interna ISO 9001
+      </a>
+      <a href="auditorias-de-sistemas-de-gestion.html#aud-14001">
+       Auditoría Interna ISO 14001
+      </a>
+      <a href="auditorias-de-sistemas-de-gestion.html#aud-45001">
+       Auditoría Interna ISO 45001
+      </a>
+      <a href="auditorias-de-sistemas-de-gestion.html#aud-iatf">
+       Auditoría Interna IATF 16949
+      </a>
+      <a href="auditorias-de-sistemas-de-gestion.html#aud-nom035">
+       Evaluación de Cumplimiento NOM 035
+      </a>
+     </div>
+    </li>
+    <li class="has-dropdown">
+     <a href="sobre-nosotros.html" >
+      Nosotros
+     </a>
+    </li>
+    <li class="has-dropdown">
+     <a href="contacto-consultoria-iso.html" >
+      Contacto
+     </a>
+    </li>
+   </ul>
+  </div>
+  <!-- Overlay -->
+  <div class="overlay" id="overlay"></div>
+
+  <!-- HERO -->
+<section class="contact-hero">
+  <h1>Contacto – Consultoría ISO y Sistemas de Gestión</h1>
+  <p>
+    Agenda una asesoría especializada en normas ISO, IATF 16949 y NOM 035.
+    Atendemos empresas y personas en CDMX, Estado de México, Monterrey y Querétaro,
+    de forma presencial y en línea.
+  </p>
+</section>
+
+  <!-- SECCIÓN CONTACTO -->
+<section class="contact-section">
+
+  <!-- FORMULARIO -->
+  <div class="contact-form">
+    <h2>Solicita información o asesoría</h2>
+
+    <form id="contactForm">
+      <input type="text" id="nombre" placeholder="Nombre completo" required>
+      <input type="email" id="email" placeholder="Correo electrónico" required>
+      <input type="text" id="asunto" placeholder="Asunto" required>
+      <textarea id="mensaje" rows="6" placeholder="Describe brevemente tu necesidad..." required></textarea>
+      <button type="submit" class="whatsapp-btn">Enviar por WhatsApp</button>
+    </form>
+  </div>
+
+  <!-- INFO -->
+  <div class="contact-info">
+    <h2>Información de contacto</h2>
+
+    <p>
+      <strong>Teléfono:</strong>
+      <a href="tel:+525512497335">+52 55 1249 7335</a>
+    </p>
+
+    <p>
+      <strong>Email:</strong>
+      <a href="mailto:contacto@solucionesintegrales.com">
+        contacto@solucionesintegrales.com
+      </a>
+    </p>
+
+    <p>
+      <strong>Cobertura de servicio:</strong><br>
+      Ciudad de México, Estado de México, Monterrey y Querétaro
+    </p>
+
+    <p>
+      <strong>Modalidad:</strong><br>
+      Atención presencial y en línea
+    </p>
+
+    <div id="contact-map"></div>
+  </div>
+
+</section>
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-contenedor">
+    <div class="footer-col logo">
+      <h3 style="color: #e67e22;">Soluciones Integrales</h3>
+      <p>Impulsando la mejora continua y la innovación para brindarte los resultados que requieres.</p>
+    </div>
+
+    <div class="footer-col">
+      <h4>Servicios</h4>
+      <ul>
+        <li><a href="#">Consultoría Integral</a></li>
+        <li><a href="#">Capacitaciones</a></li>
+        <li><a href="#">Desarrollo Web</a></li>
+        <li><a href="#">Auditorías Internas</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Contacto</h4>
+      <ul>
+        <li><a href="mailto:contacto@tuempresa.com">contacto@tuempresa.com</a></li>
+        <li>Ciudad de México</li>
+        <li>Estado de México</li>
+      </ul>
+    </div>
+
+    <div class="footer-col redes">
+      <h4>Encuéntranos aquí</h4>
+      <div class="redes-sociales">
+       <!-- <a href="#" class="facebook"><i class="fab fa-facebook-f"></i></a>-->
+        <a href="#" class="linkedin"><i class="fab fa-linkedin-in"></i></a>
+       <!-- <a href="#" class="instagram"><i class="fab fa-instagram"></i></a>-->
+        <a href="#" class="whatsapp" id="whatsappBtn"><i class="fab fa-whatsapp" ></i></a>
+      </div>
+      
+    </div>
+  </div>
+  <script>
+   
+
+    // WhatsApp
+    document.getElementById('contactForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      const phoneNumber = "5215512497335"; // <-- Reemplaza por tu número
+      const nombre = document.getElementById('nombre').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const asunto = document.getElementById('asunto').value.trim();
+      const mensaje = document.getElementById('mensaje').value.trim();
+
+      const text = encodeURIComponent(
+  `Hola, soy ${nombre}
+Correo: ${email}
+Asunto: ${asunto}
+Mensaje: ${mensaje}`
+);
+
+
+      window.open(`https://wa.me/${phoneNumber}?text=${text}`, '_blank');
+    });
+
+    // MAPA
+    var map = L.map('contact-map').setView([19.4326, -99.1332], 6);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; OpenStreetMap',
+      maxZoom: 18,
+    }).addTo(map);
+
+    L.marker([19.4326, -99.1332]).addTo(map).bindPopup("<b>CDMX</b>").openPopup();
+    L.marker([25.6866, -100.3161]).addTo(map).bindPopup("<b>Monterrey</b>");
+    L.marker([20.58806, -100.38806]).addTo(map).bindPopup("<b>Querétaro</b>");
+    L.marker([19.60492, -99.06064]).addTo(map).bindPopup("<b>Estado de México</b>");
+  </script>
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    AOS.init({ duration: 1000, once: true });
+
+
+  </script>
+   <!-- ===== SCRIPT MENU ===== -->
+  <script>
+const hamburger = document.getElementById('hamburger');
+const navMenu = document.getElementById('navMenu');
+const menuLinks = document.querySelectorAll('.nav-menu > li > a'); // Solo los enlaces principales
+
+// 1. Abrir/Cerrar menú hamburguesa
+hamburger.addEventListener('click', (e) => {
+    e.stopPropagation();
+    navMenu.classList.toggle('show');
+});
+
+// 2. Manejar clics en los títulos principales
+menuLinks.forEach(link => {
+    link.addEventListener('click', function(e) {
+        const parentLi = this.parentElement;
+        const dropdown = parentLi.querySelector('.dropdown-content');
+
+        if (window.innerWidth <= 768) {
+            // Si tiene submenú, controlamos la apertura/cierre
+            if (dropdown) {
+                e.preventDefault(); // Evitamos navegación en móviles para estos títulos
+                
+                const isOpen = parentLi.classList.contains('active');
+
+                // Cerramos cualquier otro menú que esté abierto
+                document.querySelectorAll('.has-dropdown.active').forEach(item => {
+                    if (item !== parentLi) item.classList.remove('active');
+                });
+
+                // Si estaba abierto, se cierra. Si estaba cerrado, se abre.
+                if (isOpen) {
+                    parentLi.classList.remove('active');
+                } else {
+                    parentLi.classList.add('active');
+                }
+            }
+            // Si NO tiene submenú (Inicio, Contacto, etc.), NO hacemos preventDefault
+            // y el enlace funcionará normalmente.
+        }
+    });
+});
+
+// 3. Cerrar todo al hacer clic fuera del menú
+document.addEventListener('click', (e) => {
+    if (!navMenu.contains(e.target) && !hamburger.contains(e.target)) {
+        navMenu.classList.remove('show');
+        document.querySelectorAll('.has-dropdown.active').forEach(li => li.classList.remove('active'));
+    }
+});
+  </script>
+</body>
+</html>

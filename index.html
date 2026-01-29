@@ -1,0 +1,1402 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Consultoría ISO 9001, ISO 14001 y Auditorías | Soluciones Integrales México</title>
+
+  <link href="img/logo.png" rel="shortcut icon"/>
+  <!-- Agrega esto en el <head> de tu HTML para MAPS-->
+  <link href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" rel="stylesheet">
+   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">
+   </script>
+   <link href="style.css" rel="stylesheet"/>
+   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
+   <style>
+    @import url('https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:wght@700&display=swap');
+
+   /* Estilos base navbar */
+    .navbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background-color: #0f172a;
+        padding: 1rem 2rem;
+        font-family: sans-serif;
+        font-size: 0.8rem;
+        color: white;
+        position: fixed;
+        width: 100%;
+        z-index: 1000;
+        top: 0;
+        left: 0;
+    }
+
+    .navbar .logo {
+        height: 80px;
+        width: 165px;
+    }
+
+    .nav-logo{
+      padding-right: 50px;
+    }
+
+    .nav-menu {
+        display: flex;
+        gap: 1.5rem;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    .nav-menu li {
+        position: relative;
+    }
+
+    .nav-menu li a {
+        text-decoration: none;
+        color: white;
+        font-weight: bold;
+        padding: 0.5rem 1rem;
+        transition: background 0.3s ease;
+        display: block;
+    }
+
+    .nav-menu li a:hover {
+        background: rgba(255,255,255,0.1);
+        border-radius: 5px;
+    }
+
+    .dropdown-content {
+        display: none;
+        position: absolute;
+        top: 2.8rem;
+        left: 0;
+        background-color: rgba(0, 0, 0, 0.7);
+        backdrop-filter: blur(6px);
+        padding: 1rem;
+        border-radius: 0.5rem;
+        min-width: 200px;
+        z-index: 1001;
+    }
+
+    .has-dropdown {
+  position: relative;
+  padding-bottom: 20px; /* Amplía el área de hover hacia abajo */
+  margin-bottom: -20px; /* Mantiene el diseño visual intacto */
+}
+
+    .dropdown-content a {
+        display: block;
+        color: white;
+        padding: 0.2rem 0;
+        text-decoration: none;
+    }
+
+    .dropdown-content a:hover {
+        background-color: rgba(255,255,255,0.1);
+        border-radius: 4px;
+    }
+
+    .nav-menu li:hover .dropdown-content {
+        display: block;
+    }
+
+    /* Botón hamburguesa */
+    .hamburger {
+        display: none;
+        flex-direction: column;
+        cursor: pointer;
+        gap: 5px;
+    }
+
+    .hamburger div {
+        width: 25px;
+        height: 3px;
+        background: white;
+    }
+
+@media (max-width: 1024px) {
+       .nav-menu li a {
+        text-decoration: none;
+        color: white;
+        font-weight: bold;
+        font-size: 14px;
+        padding: 0.5rem 0.5rem;
+        transition: background 0.3s ease;
+        display: block;
+    }
+
+  }
+
+
+
+/* ================= RESPONSIVE (MÓVIL) ================= */
+    @media (max-width: 768px) {
+        .hamburger {
+            display: flex;
+        }
+
+        .nav-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background-color: #0f172a;
+            flex-direction: column;
+            display: none; /* Se activa con la clase .show */
+            max-height: 80vh;
+            overflow-y: auto;
+            padding-bottom: 20px;
+        }
+
+        .nav-menu.show {
+            display: flex !important;
+        }
+
+        /* Ocultar dropdowns por defecto en móvil */
+        .dropdown-content {
+            display: none !important; 
+            position: static !important;
+            background-color: rgba(255, 255, 255, 0.05) !important;
+            width: 100% !important;
+            padding-left: 2rem !important;
+            box-shadow: none !important;
+        }
+
+        /* Mostrar solo cuando el padre tenga la clase .active */
+        .has-dropdown.active > .dropdown-content {
+            display: block !important;
+        }
+
+        /* Desactivar el hover de escritorio en móvil para evitar conflictos */
+        .nav-menu li:hover .dropdown-content {
+            display: none;
+        }
+
+        /* --- Estilo de flecha indicadora --- */
+        .nav-menu .has-dropdown > a::after {
+            content: ' ▼';
+            font-size: 0.6rem;
+            transition: transform 0.3s;
+            display: inline-block;
+            margin-left: 8px;
+            color: #ef7455; /* Color naranja para resaltar */
+        }
+
+        /* Quitar flecha si el elemento no tiene submenú real */
+        .nav-menu .has-dropdown:not(:has(.dropdown-content)) > a::after {
+            content: '';
+        }
+
+        /* Rotar flecha al abrir */
+        .nav-menu .has-dropdown.active > a::after {
+            transform: rotate(180deg);
+        }
+
+        .nav-menu li a {
+            padding: 1.2rem 2rem;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+    }
+
+    /* Ajuste de Logo */
+    .navbar .logo {
+        height: 60px;
+        width: 125px;
+    }
+
+
+
+    .asesoria-section {
+        font-family: 'Lato', sans-serif;
+  position: relative;
+  background-color: #0f172a;
+  color: white;
+  overflow: hidden;
+  padding: 60px 20px;
+  width: 100%;
+}
+
+.asesoria-container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  max-width: 1300px;
+  margin: auto;
+  position: relative;
+  z-index: 2;
+  width: 100%;
+}
+
+.asesoria-image img {
+  width: 100%;
+  max-width: 500px;
+  border-radius: 8px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+.asesoria-text {
+  flex: 1;
+  min-width: 300px;
+  max-width: 650px;
+}
+
+.asesoria-text h4 {
+  font-weight: 300;
+  font-size: 16px;
+  text-transform: uppercase;
+  margin-bottom: 5px;
+  opacity: 0.8;
+}
+
+.asesoria-text h2 {
+    font-family: 'Playfair Display', serif;
+  font-size: 38px;
+  letter-spacing: -1px;
+}
+
+.asesoria-text .quote {
+  font-weight: 00;
+  margin-bottom: 15px;
+  position: relative;
+  padding-left: 30px;
+  line-height: 1.6;
+  font-size: 17px;
+  
+}
+
+.asesoria-text .quote::before {
+  content: "“";
+  font-size: 40px;
+  position: absolute;
+  left: 0;
+  top: -10px;
+  color: #f39c12;
+}
+
+
+.slider-button {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 12px 30px;
+  font-size: 16px;
+  font-weight: 600;
+  color: white;
+  background: rgba(255, 255, 255, 0.1);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 30px;
+  text-decoration: none;
+  backdrop-filter: blur(8px);
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.slider-button:hover {
+  background: rgba(255, 255, 255, 0.3);
+  color: #111;
+  border-color: rgba(255, 255, 255, 0.5);
+  transform: translateY(-2px);
+}
+
+.asesoria-shape {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 70%;
+  height: 100%;
+  background-color: rgba(255, 255, 255, 0.05);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 30% 100%);
+  z-index: 1;
+}
+
+/* 🌐 RESPONSIVE */
+@media (max-width: 768px) {
+  .asesoria-container {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .asesoria-text {
+    max-width: 100%;
+  }
+
+  .asesoria-shape {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+    width: 100%;
+  }
+
+  .asesoria-text .quote {
+    padding-left: 20px;
+  }
+
+  .asesoria-text .quote::before {
+    left: 5px;
+  }
+}
+
+
+/* Estilos de la sección A QUIEN NOS DIRIGIMOS */
+.clientes-seccion {
+  background: #f9f9f9;
+  position: relative;
+  padding: 80px 20px;
+  overflow: hidden;
+}
+
+.clientes-contenedor {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 40px;
+}
+
+.clientes-texto h2 {
+    font-family: 'Playfair Display', serif;
+  font-size: 38px;
+  letter-spacing: -1px;
+}
+
+.clientes-texto p {
+    font-family: 'Lato', sans-serif;
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: #333;
+}
+
+.linea-dorada {
+  margin-top: 30px;
+  width: 160px;
+  height: 4px;
+  background-color: #e67e22;
+  border-radius: 2px;
+}
+
+.clientes-img img {
+  width: 100%;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* Responsive */
+@media (max-width: 767px) {
+  .clientes-contenedor {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .clientes-texto h2 {
+    font-size: 2rem;
+  }
+
+  .clientes-img {
+    margin-top: 30px;
+  }
+}
+
+.btn-servicio {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 10rem;
+  height: 4rem;
+  padding: 1px 2px;
+  font-size: 14px;
+  font-weight: 400;
+  color: #fff;
+  background: linear-gradient(135deg, #ef7455, #ffae6f);
+  border: none;
+  border-radius: 8px;
+  text-decoration: none;
+  letter-spacing: 0.1px;
+  position: relative;
+  overflow: hidden;
+  z-index: 0;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.btn-servicio::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -50%;
+  width: 100%;
+  height: 300%;
+  background: #fff;
+  transform: rotate(25deg);
+  transform-origin: 0 0;
+  opacity: 0;
+  transition: all 1s ease;
+  z-index: -1;
+}
+
+.btn-servicio:hover::before {
+  left: 120%;
+  opacity: 0.2;
+}
+
+.btn-servicio .arrow {
+  margin-left: 10px;
+  opacity: 0;
+  transform: translateX(10px) scale(0.9);
+  transition: all 0.3s ease;
+  font-size: 1.2em;
+}
+
+.btn-servicio:hover .arrow {
+  opacity: 1;
+  transform: translateX(0) scale(1);
+}
+
+.btn-servicio:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Responsive */
+
+@media (max-width: 1024px) {
+   .btn-servicio {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 120px;
+  height: 60px;
+  padding: 12px 24px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #fff;
+  background: linear-gradient(135deg, #ef7455, #ffae6f);
+  border: none;
+  border-radius: 8px;
+  text-decoration: none;
+  letter-spacing: 0.5px;
+  position: relative;
+  overflow: hidden;
+  z-index: 0;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+  }
+
+@media (max-width: 767px) {
+  .btn-servicio {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100px;
+  height: 40px;
+  padding: 12px 24px;
+  font-size: 10px;
+  font-weight: 600;
+  color: #fff;
+  background: linear-gradient(135deg, #ef7455, #ffae6f);
+  border: none;
+  border-radius: 8px;
+  text-decoration: none;
+  letter-spacing: 0.5px;
+  position: relative;
+  overflow: hidden;
+  z-index: 0;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+}
+
+/* ===== FAQ SECTION ===== */
+.faq-section {
+  padding: 80px 5%;
+  background: white;
+}
+
+.faq-container {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.faq-section h2 {
+  text-align: center;
+  font-size: 2.4rem;
+  font-family: 'Playfair Display', serif;
+  color: #0f172a;
+  margin-bottom: 10px;
+}
+
+.faq-subtitle {
+  text-align: center;
+  color: #555;
+  margin-bottom: 40px;
+  font-size: 1.05rem;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.faq-item {
+  background: #fff;
+  border-radius: 10px;
+  margin-bottom: 15px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+  overflow: hidden;
+}
+
+.faq-question {
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 18px 22px;
+  font-size: 1rem;
+  font-weight: bold;
+  color: #0f172a;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+}
+
+.faq-question .icon {
+  font-size: 1.4rem;
+  transition: transform 0.3s ease;
+}
+
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease, padding 0.3s ease;
+  padding: 0 22px;
+}
+
+.faq-answer p {
+  color: #555;
+  line-height: 1.6;
+  padding-bottom: 18px;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.faq-item.active .faq-answer {
+  max-height: 300px;
+  padding-top: 10px;
+}
+
+
+.faq-item.active .faq-question .icon {
+  transform: rotate(45deg);
+}
+
+   </style>
+  </link>
+  <meta name="description" content="Consultoría ISO 9001, ISO 14001 y ISO 45001 en México. Auditorías internas, capacitación empresarial y mejora de procesos. Resultados medibles y acompañamiento experto.">
+
+  <meta content="ISO 9001, ISO 14001, ISO 45001, consultoría empresarial, formación empresarial, auditorías ISO, desarrollo web" name="keywords"/>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "¿Qué normas ISO implementan?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Implementamos sistemas basados en ISO 9001, ISO 14001, ISO 45001, IATF 16949 y otros requisitos normativos aplicables según el giro de la empresa."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Se pueden integrar varias normas ISO?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sí, desarrollamos Sistemas de Gestión Integrados que permiten cumplir múltiples normas ISO de forma eficiente."
+      }
+    }
+  ]
+}
+</script>
+
+
+
+ </head>
+ <body>
+   <!-- Navbar adaptable mejorada -->
+  <div class="navbar">
+   <div class="nav-logo">
+    <a href="index.html">
+     <img alt="Logo" class="logo" src="img/logoSoluciones.png"/>
+    </a>
+   </div>
+   <!-- Botón hamburguesa -->
+   <div class="hamburger" id="hamburger">
+    <div>
+    </div>
+    <div>
+    </div>
+    <div>
+    </div>
+   </div>
+   <!-- Menú principal -->
+   <ul class="nav-menu" id="navMenu">
+    <li class="has-dropdown">
+     <a href="index.html">
+      Inicio
+     </a>
+    </li>
+    <li class="has-dropdown">
+     <a href="consultoria-sistemas-de-gestion.html" onclick="toggleDropdown(event)">
+      Consultoría Integral
+     </a>
+     <div class="dropdown-content">
+      <a href="consultoria-sistemas-de-gestion.html#aud-9001">
+       Certificación ISO 9001
+      </a>
+      <a href="consultoria-sistemas-de-gestion.html#aud-14001">
+       Certificación ISO 14001
+      </a>
+      <a href="consultoria-sistemas-de-gestion.html#aud-45001">
+       Certificación ISO 45001
+      </a>
+      <a href="consultoria-sistemas-de-gestion.html#aud-iatf">
+       Certificación IATF 16949
+      </a>
+      <a href="consultoria-sistemas-de-gestion.html#aud-nom035">
+       Consultoría NOM 035
+      </a>
+     </div>
+    </li>
+    <li class="has-dropdown">
+     <a href="diseno-web.html" >
+      Desarrollo Web
+     </a>
+    </li>
+    <li class="has-dropdown">
+     <a href="capacitacion-empresarial.html" >
+      Formación y Desarrollo
+     </a>
+     <div class="dropdown-content">
+      <a href="capacitacion-empresarial.html#aud-9001">
+       Interpretación e Implementación ISO 9001
+      </a>
+      <a href="capacitacion-empresarial.html#aud-14001">
+       Interpretación e Implementación ISO 14001
+      </a>
+      <a href="capacitacion-empresarial.html#aud-45001">
+       Interpretación e Implementación ISO 45001
+      </a>
+      <a href="capacitacion-empresarial.html#aud-iatf">
+       Interpretación e Implementación IATF 16949
+      </a>
+      <a href="capacitacion-empresarial.html#aud-nom035">
+       Implementación NOM 035
+      </a>
+      <a href="capacitacion-empresarial.html#aud-excel">
+       Capacitación en Excel para Empresas
+      </a>
+     </div>
+    </li>
+    <li class="has-dropdown">
+     <a href="auditorias-de-sistemas-de-gestion.html" >
+      Auditorías
+     </a>
+     <div class="dropdown-content">
+      <a href="auditorias-de-sistemas-de-gestion.html#aud-9001">
+       Auditoría Interna ISO 9001
+      </a>
+      <a href="auditorias-de-sistemas-de-gestion.html#aud-14001">
+       Auditoría Interna ISO 14001
+      </a>
+      <a href="auditorias-de-sistemas-de-gestion.html#aud-45001">
+       Auditoría Interna ISO 45001
+      </a>
+      <a href="auditorias-de-sistemas-de-gestion.html#aud-iatf">
+       Auditoría Interna IATF 16949
+      </a>
+      <a href="auditorias-de-sistemas-de-gestion.html#aud-nom035">
+       Evaluación de Cumplimiento NOM 035
+      </a>
+     </div>
+    </li>
+    <li class="has-dropdown">
+     <a href="sobre-nosotros.html" >
+      Nosotros
+     </a>
+    </li>
+    <li class="has-dropdown">
+     <a href="contacto-consultoria-iso.html" >
+      Contacto
+     </a>
+    </li>
+   </ul>
+  </div>
+  <!-- Tu contenido original -->
+  <main>
+   <header>
+   </header>
+   <section class="slider">
+    <div class="list">
+     <div class="item active">
+      <div class="image" style="--url: url('img/1.png')">
+      </div>
+      <div class="content">
+        <h1>Consultoría Integral en Sistemas de Gestión </h1>
+
+       
+       <p>
+        En Soluciones Integrales somos expertos en el diseño, desarrollo, implantación y mejora de Sistemas de Gestión basados en normas ISO.</br>
+       </p>
+       <!-- Botón mejorado -->
+       <a class="btn-servicio" href="consultoria-sistemas-de-gestion.html">
+        &nbsp;&nbsp;Más &nbsp;&nbsp;Información
+        <span class="arrow">
+         →
+        </span>
+       </a>
+      </div>
+     </div>
+     <!-- PRUEBA DE ALINEACION -->
+     <div class="item">
+      <div class="image" style="--url: url('img/2.png')">
+      </div>
+      <div class="content">
+       <h2>
+        FORMACIÓN Y DESARROLLO
+       </h2>
+       <p>
+        Desarrollamos a tu equipo en la interpretación, implementación y mejora de sistemas de gestión,</br>
+        fortaleciendo la cultura organizacional y asegurando la eficacia de tus procesos.</br>
+       </p>
+       <!-- Botón mejorado -->
+       <a class="btn-servicio" href="capacitacion-empresarial.html">
+        &nbsp;&nbsp;Más &nbsp;&nbsp;Información
+        <span class="arrow">
+         →
+        </span>
+       </a>
+      </div>
+     </div>
+     <div class="item">
+      <div class="image" style="--url: url('img/3.png')">
+      </div>
+      <div class="content">
+       <h2>
+        DESARROLLO WEB
+       </h2>
+       <p>
+        Diseñamos sitios web que reflejan la identidad de tu empresa, potencian tu presencia digital,</br>
+        atraen nuevos clientes y mejoran la experiencia del usuario.</br>
+       </p>
+       <!-- Botón mejorado -->
+       <a class="btn-servicio" href="diseno-web.html">
+        &nbsp;&nbsp;Más &nbsp;&nbsp;Información
+        <span class="arrow">
+         →
+        </span>
+       </a>
+      </div>
+     </div>
+     <div class="item">
+      <div class="image" style="--url: url('img/4.png')">
+      </div>
+      <div class="content">
+       <h2>
+        AUDITORIAS
+       </h2>
+       <p>
+        Realizamos auditorías con base en estándares internacionales para detectar áreas de mejora,</br>
+        fortalecer el cumplimiento normativo y garantizar la confiabilidad de tu sistema de gestión.</br>
+       </p>
+       <!-- Botón mejorado -->
+       <a class="btn-servicio" href="auditorias-de-sistemas-de-gestion.html">
+        &nbsp;&nbsp;Más &nbsp;&nbsp;Información
+        <span class="arrow">
+         →
+        </span>
+       </a>
+      </div>
+     </div>
+    </div>
+    <div class="arrows">
+     <button id="prev">
+      <svg aria-hidden="true" class="w-6 h-6 text-gray-800 dark:text-white" fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+       <path d="M5 12h14M5 12l4-4m-4 4 4 4" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+       </path>
+      </svg>
+     </button>
+     <button id="next">
+      <svg aria-hidden="true" class="w-6 h-6 text-gray-800 dark:text-white" fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+       <path d="M19 12H5m14 0-4 4m4-4-4-4" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+       </path>
+      </svg>
+     </button>
+    </div>
+   </section>
+   <section class="servicios">
+    <h2>
+     Nuestros Servicios
+    </h2>
+    <div class="grid-servicios">
+     <!-- Tarjeta 1 -->
+     <div class="tarjeta-servicio">
+      <img alt="Certificación ISO 9001 en empresas de México" src="img/iso-9001.jpg"/>
+      <div class="contenido">
+       <h3>
+        Certificación ISO 9001
+       </h3>
+       <p class="resumen">
+        Implementación de sistemas de gestión de calidad.
+       </p>
+       <div class="info-extra">
+        <p>
+         Asegura la calidad de tus procesos, aumenta la satisfacción del cliente y fortalece la competitividad de tu organización.
+        </p>
+       </div>
+       <a class="btn-saber-mas" href="consultoria-sistemas-de-gestion.html#aud-9001">
+        Saber más
+       </a>
+      </div>
+     </div>
+     <!-- Tarjeta 2 -->
+     <div class="tarjeta-servicio">
+      <img alt="Certificación ISO 45001 en empresas de México" src="img/iso-45001.jpg"/>
+      <div class="contenido">
+       <h3>
+        Certificacion ISO 45001
+       </h3>
+       <p class="resumen">
+        Implementación de sistemas de seguridad y salud en el trabajo.
+       </p>
+       <div class="info-extra">
+        <p>
+         Protege a tu equipo, minimiza riesgos laborales y garantiza el cumplimiento con la normatividad vigente.
+        </p>
+       </div>
+       <a class="btn-saber-mas" href="consultoria-sistemas-de-gestion.html#aud-45001">
+        Saber más
+       </a>
+      </div>
+     </div>
+     <!-- Tarjeta 3 -->
+     <div class="tarjeta-servicio">
+      <img alt="Certificación ISO 14001 en empresas de México" src="img/iso-14001.jpg"/>
+      <div class="contenido">
+       <h3>
+        Certificacion ISO 14001
+       </h3>
+       <p class="resumen">
+        Implementación de sistemas de gestión ambiental.
+       </p>
+       <div class="info-extra">
+        <p>
+         Reduce tu impacto ambiental, mejora la sostenibilidad de tu empresa y asegura el cumplimiento regulatorio.
+        </p>
+       </div>
+       <a class="btn-saber-mas" href="consultoria-sistemas-de-gestion.html#aud-14001">
+        Saber más
+       </a>
+      </div>
+     </div>
+     <!-- Tarjeta 4 -->
+     <div class="tarjeta-servicio">
+      <img alt="Auditorias Internas en empresas de México" src="img/auditorias-iso.jpg"/>
+      <div class="contenido">
+       <h3>
+        Auditorías Internas
+       </h3>
+       <p class="resumen">
+        Evaluación de sistemas de gestión.
+       </p>
+       <div class="info-extra">
+        <p>
+         Identificamos oportunidades de mejora, verificamos el cumplimiento del sistema y preparamos tu empresa para auditorías externas.
+        </p>
+       </div>
+       <a class="btn-saber-mas" href="auditorias-de-sistemas-de-gestion.html#aud-internas">
+        Saber más
+       </a>
+      </div>
+     </div>
+     <!-- Tarjeta 5 -->
+     <div class="tarjeta-servicio">
+      <img alt="Cursos Empresariales en empresas de México" src="img/cursos-empresariales.jpg"/>
+      <div class="contenido">
+       <h3>
+        Cursos Empresariales
+       </h3>
+       <p class="resumen">
+        Formación especializada en gestión y mejora empresarial.
+       </p>
+       <div class="info-extra">
+        <p>
+         Capacita a tu personal en normas ISO, análisis de datos y gestión empresarial, con cursos prácticos enfocados en resultados.
+        </p>
+       </div>
+       <a class="btn-saber-mas" href="capacitacion-empresarial.html#cursos-empresariales">
+        Saber más
+       </a>
+      </div>
+     </div>
+     <!-- Tarjeta 6 -->
+     <div class="tarjeta-servicio">
+      <img alt="Mejora de Sistemas de Gestión en empresas de México" src="img/mejora-sistemas-de-gestion.jpg"/>
+      <div class="contenido">
+       <h3>
+        Análisis y mejora de Sistemas de Gestión
+       </h3>
+       <p class="resumen">
+        Optimización de sistemas de gestión ya implementados.
+       </p>
+       <div class="info-extra">
+        <p>
+         Evaluamos tu sistema actual, detectamos áreas críticas y aplicamos mejoras que incrementan su eficacia y valor estratégico.
+        </p>
+       </div>
+       <a class="btn-saber-mas" href="auditorias-de-sistemas-de-gestion.html">
+        Saber más
+       </a>
+      </div>
+     </div>
+    </div>
+   </section>
+   <!-- Sección de Cobertura Nacional -->
+   <section class="coverage-section">
+    <div class="container">
+     <div class="row">
+      <div class="col-right">
+       <!-- Mapa interactivo de México -->
+       <div id="map" style="width: 100%; height: 400px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">
+       </div>
+      </div>
+      <div class="col-left">
+       <h2>
+        Presencia y Compromiso Nacional
+       </h2>
+       <p>
+        En
+        <strong>
+         Soluciones Integrales
+        </strong>
+        , operamos a nivel nacional; nos aseguramos de estar verdaderamente cerca de cada empresa que confía en nosotros. Contamos con un equipo de asesores estratégicamente ubicados en distintos puntos del país, lo que nos permite brindar un acompañamiento personalizado, adaptado a las particularidades de cada región, sin comprometer la calidad ni los estándares internacionales que nos distinguen.
+       </p>
+       <!--<p>
+            Sin importar tu ubicación, desde Tijuana hasta Cancún, desde Monterrey hasta Tapachula, tenemos presencia real y compromiso cercano con cada uno de nuestros clientes.
+          </p>-->
+      </div>
+     </div>
+    </div>
+   </section>
+   <section class="asesoria-section">
+    <div class="asesoria-container">
+     <div class="asesoria-image">
+      <img alt="Asesoría Externa de Calidad" src="img/PHVA.png"/>
+     </div>
+     <div class="asesoria-text">
+      <h4>
+       EL VALOR DE
+      </h4>
+      <h2>
+       NUESTRA CONSULTORÍA
+      </h2>
+      <p class="quote">
+       Implementamos evaluaciones basadas en metodologías internacionales, identificando oportunidades, vulnerabilidades y riesgos competitivos mediante análisis especializados. Nuestra auditoría integral de procesos genera estrategias personalizadas que optimizan operatividad y rentabilidad.
+      </p>
+      <p class="quote">
+       Nuestra asesoría externa proporciona una visión estratégica independiente, esencial para la toma de decisiones basadas en inteligencia empresarial. Integramos diagnósticos precisos con planes de acción escalables, orientados a maximizar la eficiencia operacional, fortalecer la gobernanza corporativa y consolidar el posicionamiento competitivo.
+      </p>
+      <a class="slider-button" href="contacto-consultoria-iso.html">
+       Contáctanos
+      </a>
+     </div>
+    </div>
+    <div class="asesoria-shape">
+    </div>
+   </section>
+   <!-- Sección: ¿A quién nos dirigimos? -->
+   <section class="clientes-seccion">
+    <div class="clientes-contenedor">
+     <div class="clientes-texto">
+      <h2>
+       ¿A quién nos dirigimos?
+      </h2>
+      <p>
+       En Soluciones Integrales, somos su aliado estratégico en la optimización integral de negocios, diseñando soluciones a medida para profesionales, pymes y grandes empresas. Nuestra metodología innovadora se adapta a las necesidades únicas de cada sector, potenciando eficiencia, rentabilidad y crecimiento sostenible.
+       Resultados que perduran:</br>
+       ✔️ Reducción de costes operativos.</br>
+       ✔️ Incremento de competitividad.</br>
+       ✔️ Escalabilidad estructurada.</br>
+       ✔️ Adaptación a mercados dinámicos.</br>
+      </p>
+      <div class="linea-dorada">
+      </div>
+     </div>
+     <div class="clientes-img">
+      <img alt="Clientes" src="img/quienes.jpg">
+      </img>
+     </div>
+    </div>
+   </section>
+
+<!-- Secciones de FAQ -->
+<section class="faq-section" id="faq" data-aos="fade-up">
+  <div class="faq-container">
+    <h2>Preguntas Frecuentes</h2>
+    <p class="faq-subtitle">
+      Resolvemos las dudas más comunes sobre nuestros servicios de consultoría,
+      certificación y capacitación empresarial.
+    </p>
+
+    <div class="faq-item">
+      <button class="faq-question">
+        ¿Qué incluye la consultoría en sistemas de gestión?
+        <span class="icon">+</span>
+      </button>
+      <div class="faq-answer">
+        <p>
+          Incluye diagnóstico inicial, análisis de procesos, desarrollo documental,
+          implementación del sistema, capacitación al personal y acompañamiento durante
+          auditorías internas y de certificación.
+        </p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question">
+        ¿Con qué normas trabajan además de ISO 9001?
+        <span class="icon">+</span>
+      </button>
+      <div class="faq-answer">
+        <p>
+          Trabajamos con diversas normas y modelos de gestión como ISO 14001, ISO 45001,
+          IATF 16949, NOM 035, así como sistemas integrados y requisitos específicos de cliente.
+        </p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question">
+        ¿Cuánto tiempo toma implementar una certificación?
+        <span class="icon">+</span>
+      </button>
+      <div class="faq-answer">
+        <p>
+          El tiempo depende del tamaño, giro y madurez de la empresa, pero en promedio
+          un proyecto de implementación puede tomar entre 3 y 6 meses.
+        </p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question">
+        ¿Trabajan con empresas pequeñas o solo con grandes organizaciones?
+        <span class="icon">+</span>
+      </button>
+      <div class="faq-answer">
+        <p>
+          Trabajamos con pymes, empresas medianas y organizaciones grandes,
+          adaptando la consultoría a la realidad, recursos y procesos de cada empresa.
+        </p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question">
+        ¿La consultoría es presencial o en línea?
+        <span class="icon">+</span>
+      </button>
+      <div class="faq-answer">
+        <p>
+          Ofrecemos ambas modalidades. La forma de trabajo se define según la ubicación,
+          tipo de proyecto y necesidades operativas del cliente.
+        </p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question">
+        ¿Apoyan durante auditorías de certificación y auditorías de cliente?
+        <span class="icon">+</span>
+      </button>
+      <div class="faq-answer">
+        <p>
+          Sí, brindamos acompañamiento antes, durante y después de auditorías
+          de certificación, auditorías internas y auditorías de cliente.
+        </p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question">
+        ¿Ofrecen capacitación al personal?
+        <span class="icon">+</span>
+      </button>
+      <div class="faq-answer">
+        <p>
+          Sí. Ofrecemos capacitación en normas ISO, IATF 16949 y NOM 035, así como cursos
+          en análisis de riesgos, acciones correctivas, formación de auditores internos
+          y herramientas empresariales como Excel, adaptadas a cada empresa.
+        </p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+
+   <!-- Script para inicializar el mapa -->
+   <script>
+    var map = L.map('map').setView([23.6345, -102.5528], 5); // Coordenadas centrales de México
+  
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+      maxZoom: 18,
+    }).addTo(map);
+  
+    // Ejemplo: marcadores de cobertura
+    const coveragePoints = [
+      { name: "CDMX", coords: [19.4326, -99.1332] },
+      { name: "Monterrey", coords: [25.6866, -100.3161] },
+      { name: "Querétaro", coords: [20.58806, -100.38806] },
+      { name: "Estado de México", coords: [19.60492, -99.06064] },
+    ];
+  
+    coveragePoints.forEach(point => {
+      L.marker(point.coords).addTo(map).bindPopup(`<strong>${point.name}</strong>`);
+    });
+   </script>
+
+   <!-- Footer -->
+   <footer class="footer">
+    <div class="footer-contenedor">
+     <div class="footer-col logo">
+      <h3 style="color: #e67e22;">
+       Soluciones Integrales
+      </h3>
+      <p>
+       Impulsando la mejora continua y la innovación para brindarte los resultados que requieres.
+      </p>
+     </div>
+     <div class="footer-col">
+      <h4>
+       Servicios
+      </h4>
+      <ul>
+       <li>
+        <a href="consultoria-sistemas-de-gestion.html">
+         Consultoría Integral
+        </a>
+       </li>
+       <li>
+        <a href="diseno-web.html">
+         Desarrollo Web
+        </a>
+       </li>
+       <li>
+        <a href="capacitacion-empresarial.html">
+         Formación y Desarrollo
+        </a>
+       </li>
+       <li>
+        <a href="auditorias-de-sistemas-de-gestion.html">
+         Auditorías 
+        </a>
+       </li>
+      </ul>
+     </div>
+     <div class="footer-col">
+      <h4>
+       Contacto
+      </h4>
+      <ul>
+       <li>
+        <a href="mailto:contacto@tuempresa.com">
+         contacto@tuempresa.com
+        </a>
+       </li>
+       <li>
+        Ciudad de México
+       </li>
+       <li>
+        Estado de México
+       </li>
+      </ul>
+     </div>
+     <div class="footer-col redes">
+      <h4>
+       Encuéntranos aquí
+      </h4>
+      <div class="redes-sociales">
+       <a href="#" class="facebook"><i class="fab fa-facebook-f"></i></a>
+       <a class="linkedin" href="#">
+        <i class="fab fa-linkedin-in">
+        </i>
+       </a>
+       <!-- <a href="#" class="instagram"><i class="fab fa-instagram"></i></a>-->
+       <!--<a class="whatsapp" href="#" id="whatsappBtn">
+        <i class="fab fa-whatsapp">
+        </i>-->
+       </a>
+      </div>
+     </div>
+    </div>
+    <div class="footer-bottom">
+     <p>
+      © 2025 Soluciones Integrales. Todos los derechos reservados.
+     </p>
+    </div>
+   </footer>
+  </main>
+  <script src="app.js">
+  </script>
+  
+  <!-- ===== SCRIPT MENU ===== -->
+  <script>
+const hamburger = document.getElementById('hamburger');
+const navMenu = document.getElementById('navMenu');
+const menuLinks = document.querySelectorAll('.nav-menu > li > a'); // Solo los enlaces principales
+
+// 1. Abrir/Cerrar menú hamburguesa
+hamburger.addEventListener('click', (e) => {
+    e.stopPropagation();
+    navMenu.classList.toggle('show');
+});
+
+// 2. Manejar clics en los títulos principales
+menuLinks.forEach(link => {
+    link.addEventListener('click', function(e) {
+        const parentLi = this.parentElement;
+        const dropdown = parentLi.querySelector('.dropdown-content');
+
+        if (window.innerWidth <= 768) {
+            // Si tiene submenú, controlamos la apertura/cierre
+            if (dropdown) {
+                e.preventDefault(); // Evitamos navegación en móviles para estos títulos
+                
+                const isOpen = parentLi.classList.contains('active');
+
+                // Cerramos cualquier otro menú que esté abierto
+                document.querySelectorAll('.has-dropdown.active').forEach(item => {
+                    if (item !== parentLi) item.classList.remove('active');
+                });
+
+                // Si estaba abierto, se cierra. Si estaba cerrado, se abre.
+                if (isOpen) {
+                    parentLi.classList.remove('active');
+                } else {
+                    parentLi.classList.add('active');
+                }
+            }
+            // Si NO tiene submenú (Inicio, Contacto, etc.), NO hacemos preventDefault
+            // y el enlace funcionará normalmente.
+        }
+    });
+});
+
+// 3. Cerrar todo al hacer clic fuera del menú
+document.addEventListener('click', (e) => {
+    if (!navMenu.contains(e.target) && !hamburger.contains(e.target)) {
+        navMenu.classList.remove('show');
+        document.querySelectorAll('.has-dropdown.active').forEach(li => li.classList.remove('active'));
+    }
+});
+  </script>
+
+  <!-- SCRIPT FAQ -->
+<script>
+  const faqItems = document.querySelectorAll('.faq-item');
+
+  faqItems.forEach(item => {
+    const question = item.querySelector('.faq-question');
+
+    question.addEventListener('click', () => {
+      item.classList.toggle('active');
+    });
+  });
+</script>
+  <style>
+   /* Animación del ícono hamburguesa */
+  .hamburger.active div:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 6px);
+  }
+  .hamburger.active div:nth-child(2) {
+    opacity: 0;
+  }
+  .hamburger.active div:nth-child(3) {
+    transform: rotate(-45deg) translate(5px, -6px);
+  }
+
+  .hamburger div {
+    transition: all 0.3s ease;
+  }
+  </style>
+
+<!-- Botón flotante WhatsApp -->
+<a
+  href="#"
+  class="whatsapp-float"
+  id="whatsappBtn"
+  aria-label="Contactar por WhatsApp"
+>
+  <img src="img/whatsapp.svg" alt="WhatsApp">
+</a>
+
+
+<style>
+.whatsapp-float {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 56px;
+  height: 56px;
+  background-color: #25d366;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+  z-index: 999;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.whatsapp-float:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+}
+
+.whatsapp-float img {
+  width: 28px;
+  height: 28px;
+  fill: #fff;
+}
+
+/* Ajuste móvil */
+@media (max-width: 768px) {
+  .whatsapp-float {
+    bottom: 18px;
+    right: 18px;
+  }
+}
+</style>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const phone = "5215512497335"; // ← tu número con lada país
+    const message =
+      "Hola, quiero información sobre sus servicios de consultoría y certificación.";
+
+    const whatsappURL =
+      "https://wa.me/" +
+      phone +
+      "?text=" +
+      encodeURIComponent(message);
+
+    document
+      .getElementById("whatsappBtn")
+      .setAttribute("href", whatsappURL);
+  });
+</script>
+
+
+ </body>
+</html>

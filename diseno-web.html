@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Desarrollo Web | Soluciones Integrales</title>
+  <link rel="shortcut icon" href="img/logo.png" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
+  <style>
+    * {margin: 0; padding: 0; box-sizing: border-box;}
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #f9f9f9;
+      overflow-x: hidden;
+    }
+
+
+   /* Estilos base navbar */
+    .navbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background-color: #0f172a;
+        padding: 1rem 2rem;
+        font-family: sans-serif;
+        font-size: 0.8rem;
+        color: white;
+        position: fixed;
+        width: 100%;
+        z-index: 1000;
+        top: 0;
+        left: 0;
+    }
+
+    .navbar .logo {
+        height: 80px;
+        width: 165px;
+    }
+
+    .nav-logo{
+      padding-right: 50px;
+    }
+
+    .nav-menu {
+        display: flex;
+        gap: 1.5rem;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    .nav-menu li {
+        position: relative;
+    }
+
+    .nav-menu li a {
+        text-decoration: none;
+        color: white;
+        font-weight: bold;
+        padding: 0.5rem 1rem;
+        transition: background 0.3s ease;
+        display: block;
+    }
+
+    .nav-menu li a:hover {
+        background: rgba(255,255,255,0.1);
+        border-radius: 5px;
+    }
+
+    .dropdown-content {
+        display: none;
+        position: absolute;
+        top: 2.8rem;
+        left: 0;
+        background-color: rgba(0, 0, 0, 0.7);
+        backdrop-filter: blur(6px);
+        padding: 1rem;
+        border-radius: 0.5rem;
+        min-width: 200px;
+        z-index: 1001;
+    }
+
+    .has-dropdown {
+  position: relative;
+  padding-bottom: 20px; /* Amplía el área de hover hacia abajo */
+  margin-bottom: -20px; /* Mantiene el diseño visual intacto */
+}
+
+    .dropdown-content a {
+        display: block;
+        color: white;
+        padding: 0.2rem 0;
+        text-decoration: none;
+    }
+
+    .dropdown-content a:hover {
+        background-color: rgba(255,255,255,0.1);
+        border-radius: 4px;
+    }
+
+    .nav-menu li:hover .dropdown-content {
+        display: block;
+    }
+
+    /* Botón hamburguesa */
+    .hamburger {
+        display: none;
+        flex-direction: column;
+        cursor: pointer;
+        gap: 5px;
+    }
+
+    .hamburger div {
+        width: 25px;
+        height: 3px;
+        background: white;
+    }
+
+@media (max-width: 1024px) {
+       .nav-menu li a {
+        text-decoration: none;
+        color: white;
+        font-weight: bold;
+        font-size: 14px;
+        padding: 0.5rem 0.5rem;
+        transition: background 0.3s ease;
+        display: block;
+    }
+
+  }
+
+
+
+/* ================= RESPONSIVE (MÓVIL) ================= */
+    @media (max-width: 768px) {
+        .hamburger {
+            display: flex;
+        }
+
+        .nav-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background-color: #0f172a;
+            flex-direction: column;
+            display: none; /* Se activa con la clase .show */
+            max-height: 80vh;
+            overflow-y: auto;
+            padding-bottom: 20px;
+        }
+
+        .nav-menu.show {
+            display: flex !important;
+        }
+
+        /* Ocultar dropdowns por defecto en móvil */
+        .dropdown-content {
+            display: none !important; 
+            position: static !important;
+            background-color: rgba(255, 255, 255, 0.05) !important;
+            width: 100% !important;
+            padding-left: 2rem !important;
+            box-shadow: none !important;
+        }
+
+        /* Mostrar solo cuando el padre tenga la clase .active */
+        .has-dropdown.active > .dropdown-content {
+            display: block !important;
+        }
+
+        /* Desactivar el hover de escritorio en móvil para evitar conflictos */
+        .nav-menu li:hover .dropdown-content {
+            display: none;
+        }
+
+        /* --- Estilo de flecha indicadora --- */
+        .nav-menu .has-dropdown > a::after {
+            content: ' ▼';
+            font-size: 0.6rem;
+            transition: transform 0.3s;
+            display: inline-block;
+            margin-left: 8px;
+            color: #ef7455; /* Color naranja para resaltar */
+        }
+
+        /* Quitar flecha si el elemento no tiene submenú real */
+        .nav-menu .has-dropdown:not(:has(.dropdown-content)) > a::after {
+            content: '';
+        }
+
+        /* Rotar flecha al abrir */
+        .nav-menu .has-dropdown.active > a::after {
+            transform: rotate(180deg);
+        }
+
+        .nav-menu li a {
+            padding: 1.2rem 2rem;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+    }
+
+    /* Ajuste de Logo */
+    .navbar .logo {
+        height: 60px;
+        width: 125px;
+    }
+
+    /* ==== HERO ==== */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 30%, #ef7455 100%);
+      color: white;
+      text-align: center;
+      padding: 160px 20px 100px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero h1 {
+      font-size: 3.2rem;
+      margin-bottom: 15px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      animation: fadeDown 1.2s ease-in-out;
+    }
+    .hero p {
+      max-width: 700px;
+      margin: 0 auto;
+      font-size: 1.2rem;
+      opacity: 0.9;
+      animation: fadeUp 1.2s ease-in-out;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: -100px;
+      left: -150px;
+      width: 500px;
+      height: 500px;
+      background: rgba(255,255,255,0.05);
+      border-radius: 50%;
+      animation: float 10s infinite ease-in-out alternate;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      bottom: -120px;
+      right: -150px;
+      width: 400px;
+      height: 400px;
+      background: rgba(255,255,255,0.05);
+      border-radius: 50%;
+      animation: float 12s infinite ease-in-out alternate-reverse;
+    }
+
+    @keyframes fadeDown {from {opacity: 0; transform: translateY(-20px);} to {opacity: 1; transform: translateY(0);}}
+    @keyframes fadeUp {from {opacity: 0; transform: translateY(20px);} to {opacity: 1; transform: translateY(0);}}
+    @keyframes float {
+      0% {transform: translateY(0);}
+      100% {transform: translateY(40px);}
+    }
+
+    /* ==== SECCIÓN SERVICIOS ==== */
+    .services {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 40px;
+      padding: 80px 10%;
+      background-color: #fff;
+    }
+    .service-card {
+      background: #0f172a;
+      color: white;
+      padding: 40px 30px;
+      border-radius: 15px;
+      text-align: center;
+      transition: transform 0.4s ease, background 0.4s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .service-card::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(120deg, transparent, rgba(255,255,255,0.3), transparent);
+      transition: 0.5s;
+    }
+    .service-card:hover::after {left: 100%;}
+    .service-card:hover {
+      transform: translateY(-10px);
+      background: #ef7455;
+    }
+    .service-card i {
+      font-size: 2.5rem;
+      margin-bottom: 15px;
+      color: #ef7455;
+      transition: color 0.4s;
+    }
+    .service-card:hover i {color: white;}
+    .service-card h3 {margin-bottom: 10px; font-size: 1.4rem;}
+    .service-card p {font-size: 0.95rem; opacity: 0.9;}
+
+    /* ==== PORTAFOLIO ==== */
+    .portfolio {
+      padding: 80px 10%;
+      background: linear-gradient(180deg, #f9f9f9 0%, #f1f1f1 100%);
+      text-align: center;
+    }
+    .portfolio h2 {
+      font-size: 2.5rem;
+      color: #0f172a;
+      margin-bottom: 50px;
+    }
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+    }
+    .portfolio-item {
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      overflow: hidden;
+      transition: transform 0.3s ease;
+    }
+    .portfolio-item img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+    .portfolio-item:hover img {transform: scale(1.1);}
+    .portfolio-item:hover {transform: translateY(-10px);}
+    .portfolio-item h4 {padding: 20px; color: #0f172a;}
+
+    /* ==== CTA ==== */
+    .cta {
+      background: #ef7455;
+      color: white;
+      text-align: center;
+      padding: 80px 20px;
+    }
+    .cta h2 {
+      font-size: 2.4rem;
+      margin-bottom: 15px;
+    }
+    .cta p {font-size: 1.1rem; margin-bottom: 25px;}
+    .cta a {
+      background: white;
+      color: #ef7455;
+      padding: 12px 25px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+    .cta a:hover {
+      background: #0f172a;
+      color: white;
+    }
+
+        /* Footer Styles */
+    .footer {
+      background-color: #0f172a;
+      color: #fff;
+      padding: 60px 20px 20px;
+      font-family: 'Segoe UI', sans-serif;
+    }
+  
+    .footer-contenedor {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 40px;
+    }
+  
+    .footer-col h4 {
+      font-size: 1.2rem;
+      margin-bottom: 15px;
+      color: #e67e22;
+    }
+  
+    .footer-col ul {
+      list-style: none;
+      padding: 0;
+    }
+  
+    .footer-col ul li {
+      margin-bottom: 10px;
+    }
+  
+    .footer-col ul li a {
+      color: #ccc;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+  
+    .footer-col ul li a:hover {
+      color: #fff;
+    }
+  
+    .footer-col.logo h3 {
+      font-size: 1.6rem;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+  
+    .footer-col.logo p {
+      color: #bbb;
+    }
+  
+    .redes-sociales a {
+      display: inline-block;
+      margin-right: 15px;
+      font-size: 20px;
+      color: #fff;
+      transition: color 0.3s ease;
+    }
+  
+    .redes-sociales a:hover {
+      color: #e67e22;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      margin-top: 40px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 15px;
+      font-size: 0.9rem;
+      color: #aaa;
+    }
+
+
+
+    /* ===== FIX RESPONSIVE PARA MOVILES PEQUEÑOS ===== */
+@media (max-width: 480px) {
+
+  /* Servicios */
+  .services {
+    padding: 60px 20px; /* quitar 10% */
+    grid-template-columns: 1fr; /* una sola columna */
+  }
+
+  /* Portfolio */
+  .portfolio {
+    padding: 60px 20px;
+  }
+
+  .portfolio-grid {
+    grid-template-columns: 1fr; /* una sola columna */
+  }
+
+  /* Imágenes adaptadas */
+  .portfolio-item img {
+    height: auto;
+    max-width: 100%;
+  }
+
+  /* Evitar overflow global */
+  body {
+    overflow-x: hidden;
+  }
+}
+
+  </style>
+</head>
+<body>
+
+  <!-- Navbar adaptable mejorada -->
+  <div class="navbar">
+   <div class="nav-logo">
+    <a href="index.html">
+     <img alt="Logo" class="logo" src="img/logoSoluciones.png"/>
+    </a>
+   </div>
+   <!-- Botón hamburguesa -->
+   <div class="hamburger" id="hamburger">
+    <div>
+    </div>
+    <div>
+    </div>
+    <div>
+    </div>
+   </div>
+   <!-- Menú principal -->
+   <ul class="nav-menu" id="navMenu">
+    <li class="has-dropdown">
+     <a href="index.html">
+      Inicio
+     </a>
+    </li>
+    <li class="has-dropdown">
+     <a href="consultoria-sistemas-de-gestion.html" onclick="toggleDropdown(event)">
+      Consultoría Integral
+     </a>
+     <div class="dropdown-content">
+      <a href="consultoria-sistemas-de-gestion.html#aud-9001">
+       Certificación ISO 9001
+      </a>
+      <a href="consultoria-sistemas-de-gestion.html#aud-14001">
+       Certificación ISO 14001
+      </a>
+      <a href="consultoria-sistemas-de-gestion.html#aud-45001">
+       Certificación ISO 45001
+      </a>
+      <a href="consultoria-sistemas-de-gestion.html#aud-iatf">
+       Certificación IATF 16949
+      </a>
+      <a href="consultoria-sistemas-de-gestion.html#aud-nom035">
+       Consultoría NOM 035
+      </a>
+     </div>
+    </li>
+    <li class="has-dropdown">
+     <a href="diseno-web.html" >
+      Desarrollo Web
+     </a>
+    </li>
+    <li class="has-dropdown">
+     <a href="capacitacion-empresarial.html" >
+      Formación y Desarrollo
+     </a>
+     <div class="dropdown-content">
+      <a href="capacitacion-empresarial.html#aud-9001">
+       Interpretación e Implementación ISO 9001
+      </a>
+      <a href="capacitacion-empresarial.html#aud-14001">
+       Interpretación e Implementación ISO 14001
+      </a>
+      <a href="capacitacion-empresarial.html#aud-45001">
+       Interpretación e Implementación ISO 45001
+      </a>
+      <a href="capacitacion-empresarial.html#aud-iatf">
+       Interpretación e Implementación IATF 16949
+      </a>
+      <a href="capacitacion-empresarial.html#aud-nom035">
+       Implementación NOM 035
+      </a>
+      <a href="capacitacion-empresarial.html#aud-excel">
+       Capacitación en Excel para Empresas
+      </a>
+     </div>
+    </li>
+    <li class="has-dropdown">
+     <a href="auditorias-de-sistemas-de-gestion.html" >
+      Auditorías
+     </a>
+     <div class="dropdown-content">
+      <a href="auditorias-de-sistemas-de-gestion.html#aud-9001">
+       Auditoría Interna ISO 9001
+      </a>
+      <a href="auditorias-de-sistemas-de-gestion.html#aud-14001">
+       Auditoría Interna ISO 14001
+      </a>
+      <a href="auditorias-de-sistemas-de-gestion.html#aud-45001">
+       Auditoría Interna ISO 45001
+      </a>
+      <a href="auditorias-de-sistemas-de-gestion.html#aud-iatf">
+       Auditoría Interna IATF 16949
+      </a>
+      <a href="auditorias-de-sistemas-de-gestion.html#aud-nom035">
+       Evaluación de Cumplimiento NOM 035
+      </a>
+     </div>
+    </li>
+    <li class="has-dropdown">
+     <a href="sobre-nosotros.html" >
+      Nosotros
+     </a>
+    </li>
+    <li class="has-dropdown">
+     <a href="contacto-consultoria-iso.html" >
+      Contacto
+     </a>
+    </li>
+   </ul>
+  </div>
+
+  <!-- Overlay -->
+  <div class="overlay" id="overlay"></div>
+
+  <!-- HERO -->
+  <section class="hero" data-aos="fade-in">
+    <h1>Desarrollo Web Profesional</h1>
+    <p>Diseñamos páginas modernas, rápidas y optimizadas para tu negocio, con un enfoque en usabilidad, impacto visual y resultados reales.</p>
+  </section>
+
+  <!-- SERVICIOS -->
+  <section class="services">
+    <div class="service-card" data-aos="fade-up" data-aos-delay="100">
+      <i class="fas fa-laptop-code"></i>
+      <h3>Diseño Web Moderno</h3>
+      <p>Interfaces atractivas, responsivas y optimizadas para cualquier dispositivo. Tu marca, con presencia digital sólida.</p>
+    </div>
+    <div class="service-card" data-aos="fade-up" data-aos-delay="200">
+      <i class="fas fa-server"></i>
+      <h3>Desarrollo Personalizado</h3>
+      <p>Soluciones web hechas a la medida, desde landing pages hasta sistemas empresariales con integración de datos.</p>
+    </div>
+    <div class="service-card" data-aos="fade-up" data-aos-delay="300">
+      <i class="fas fa-cart-shopping"></i>
+      <h3>Tiendas en Línea</h3>
+      <p>Implementamos e-commerce modernos con catálogos, carrito, pagos seguros y administración de productos.</p>
+    </div>
+    <div class="service-card" data-aos="fade-up" data-aos-delay="400">
+      <i class="fas fa-magnifying-glass-chart"></i>
+      <h3>SEO y Optimización</h3>
+      <p>Hacemos que tu sitio aparezca en los primeros resultados y cargue en segundos. Visibilidad y rendimiento garantizados.</p>
+    </div>
+  </section>
+
+  <!-- PORTAFOLIO -->
+  <section class="portfolio">
+    <h2 data-aos="fade-up">Proyectos Recientes</h2>
+    <div class="portfolio-grid">
+      <div class="portfolio-item" data-aos="zoom-in" data-aos-delay="100">
+        <img src="img/diseno-web-patracco.png" alt="Proyecto 1">
+        <h4>Sitio Web Empresa de Maquinados CNC</h4>
+      </div>
+      <div class="portfolio-item" data-aos="zoom-in" data-aos-delay="200">
+        <img src="img/diseno-web-medisell.png" alt="Proyecto 2">
+        <h4>Sitio Web para Centro Médico y Laboratorio Clínico</h4>
+      </div>
+      <div class="portfolio-item" data-aos="zoom-in" data-aos-delay="300">
+        <img src="img/diseno-web-soluciones.png" alt="Proyecto 3">
+        <h4>Sitio Web de Soluciones Integrales</h4>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta" data-aos="fade-up">
+    <h2>¿Listo para transformar tu presencia digital?</h2>
+    <p>Impulsa tu marca con un sitio web profesional diseñado para generar resultados.</p>
+    <a href="contacto-consultoria-iso.html">Contáctanos</a>
+  </section>
+
+ <!-- Footer -->
+   <footer class="footer">
+    <div class="footer-contenedor">
+     <div class="footer-col logo">
+      <h3 style="color: #e67e22;">
+       Soluciones Integrales
+      </h3>
+      <p>
+       Impulsando la mejora continua y la innovación para brindarte los resultados que requieres.
+      </p>
+     </div>
+     <div class="footer-col">
+      <h4>
+       Servicios
+      </h4>
+      <ul>
+       <li>
+        <a href="#">
+         Consultoría Integral
+        </a>
+       </li>
+       <li>
+        <a href="#">
+         Capacitaciones
+        </a>
+       </li>
+       <li>
+        <a href="#">
+         Desarrollo Web
+        </a>
+       </li>
+       <li>
+        <a href="#">
+         Auditorías Internas
+        </a>
+       </li>
+      </ul>
+     </div>
+     <div class="footer-col">
+      <h4>
+       Contacto
+      </h4>
+      <ul>
+       <li>
+        <a href="mailto:contacto@tuempresa.com">
+         contacto@tuempresa.com
+        </a>
+       </li>
+       <li>
+        Ciudad de México
+       </li>
+       <li>
+        Estado de México
+       </li>
+      </ul>
+     </div>
+     <div class="footer-col redes">
+      <h4>
+       Encuéntranos aquí
+      </h4>
+      <div class="redes-sociales">
+       <a href="#" class="facebook"><i class="fab fa-facebook-f"></i></a>
+       <a class="linkedin" href="#">
+        <i class="fab fa-linkedin-in">
+        </i>
+       </a>
+       <!-- <a href="#" class="instagram"><i class="fab fa-instagram"></i></a>-->
+       <!-- <a class="whatsapp" href="#" id="whatsappBtn">
+        <i class="fab fa-whatsapp">
+        </i>
+       </a>-->
+      </div>
+     </div>
+    </div>
+    <div class="footer-bottom">
+     <p>
+      © 2025 Soluciones Integrales. Todos los derechos reservados.
+     </p>
+    </div>
+   </footer>
+
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    AOS.init({ duration: 1000, once: true });
+
+
+  </script>
+    <!-- ===== SCRIPT MENU ===== -->
+  <script>
+const hamburger = document.getElementById('hamburger');
+const navMenu = document.getElementById('navMenu');
+const menuLinks = document.querySelectorAll('.nav-menu > li > a'); // Solo los enlaces principales
+
+// 1. Abrir/Cerrar menú hamburguesa
+hamburger.addEventListener('click', (e) => {
+    e.stopPropagation();
+    navMenu.classList.toggle('show');
+});
+
+// 2. Manejar clics en los títulos principales
+menuLinks.forEach(link => {
+    link.addEventListener('click', function(e) {
+        const parentLi = this.parentElement;
+        const dropdown = parentLi.querySelector('.dropdown-content');
+
+        if (window.innerWidth <= 768) {
+            // Si tiene submenú, controlamos la apertura/cierre
+            if (dropdown) {
+                e.preventDefault(); // Evitamos navegación en móviles para estos títulos
+                
+                const isOpen = parentLi.classList.contains('active');
+
+                // Cerramos cualquier otro menú que esté abierto
+                document.querySelectorAll('.has-dropdown.active').forEach(item => {
+                    if (item !== parentLi) item.classList.remove('active');
+                });
+
+                // Si estaba abierto, se cierra. Si estaba cerrado, se abre.
+                if (isOpen) {
+                    parentLi.classList.remove('active');
+                } else {
+                    parentLi.classList.add('active');
+                }
+            }
+            // Si NO tiene submenú (Inicio, Contacto, etc.), NO hacemos preventDefault
+            // y el enlace funcionará normalmente.
+        }
+    });
+});
+
+// 3. Cerrar todo al hacer clic fuera del menú
+document.addEventListener('click', (e) => {
+    if (!navMenu.contains(e.target) && !hamburger.contains(e.target)) {
+        navMenu.classList.remove('show');
+        document.querySelectorAll('.has-dropdown.active').forEach(li => li.classList.remove('active'));
+    }
+});
+  </script>
+
+<!-- Botón flotante WhatsApp -->
+<a
+  href="#"
+  class="whatsapp-float"
+  id="whatsappBtn"
+  aria-label="Contactar por WhatsApp"
+>
+  <img src="img/whatsapp.svg" alt="WhatsApp">
+</a>
+
+
+<style>
+.whatsapp-float {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 56px;
+  height: 56px;
+  background-color: #25d366;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+  z-index: 999;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.whatsapp-float:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+}
+
+.whatsapp-float img {
+  width: 28px;
+  height: 28px;
+  fill: #fff;
+}
+
+/* Ajuste móvil */
+@media (max-width: 768px) {
+  .whatsapp-float {
+    bottom: 18px;
+    right: 18px;
+  }
+}
+</style>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const phone = "5215512497335"; // ← tu número con lada país
+    const message =
+      "Hola, quiero información sobre sus servicios de consultoría y certificación.";
+
+    const whatsappURL =
+      "https://wa.me/" +
+      phone +
+      "?text=" +
+      encodeURIComponent(message);
+
+    document
+      .getElementById("whatsappBtn")
+      .setAttribute("href", whatsappURL);
+  });
+</script>
+
+</body>
+</html>
